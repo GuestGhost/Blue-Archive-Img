@@ -2,18 +2,10 @@
 const API_URL = "https://script.google.com/macros/s/AKfycbxHeNYJBcw-Iy0gUCx9uBpXLXyEqgIsDhxXNur-Yl1PXR-JtpH8FevIrDaUXYXzG2H7gA/exec";
 const CATEGORIES = { "Hat":"모자","Gloves":"장갑","Shoes":"신발","Bag":"가방","Badge":"배지","Hairpin":"헤어핀","Charm":"부적","Watch":"손목시계","Necklace":"목걸이" };
 const CATEGORY_ORDER = ["Hat","Gloves","Shoes","Bag","Badge","Hairpin","Charm","Watch","Necklace"];
-const BASE_IMG = "https://raw.githubusercontent.com/GuestGhost/Blue-Archive-Img/refs/heads/main/images";
-const ICON_MAP = {
-    Hat:     Array.from({length:10}, (_,i) => `Equipment_Icon_Hat_Tier${i+1}.png`),
-    Gloves:  Array.from({length:10}, (_,i) => `Equipment_Icon_Gloves_Tier${i+1}.png`),
-    Shoes:   Array.from({length:10}, (_,i) => `Equipment_Icon_Shoes_Tier${i+1}.png`),
-    Bag:     Array.from({length:10}, (_,i) => `Equipment_Icon_Bag_Tier${i+1}.png`),
-    Badge:   Array.from({length:10}, (_,i) => `Equipment_Icon_Badge_Tier${i+1}.png`),
-    Hairpin: Array.from({length:10}, (_,i) => `Equipment_Icon_Hairpin_Tier${i+1}.png`),
-    Charm:   Array.from({length:10}, (_,i) => `Equipment_Icon_Charm_Tier${i+1}.png`),
-    Watch:   Array.from({length:10}, (_,i) => `Equipment_Icon_Watch_Tier${i+1}.png`),
-    Necklace:Array.from({length:10}, (_,i) => `Equipment_Icon_Necklace_Tier${i+1}.png`),
-};
+const BASE_IMG = "./images";
+function iconFor(category, tier) {
+    return tier === 0 ? `${category.toLowerCase()}_useall.webp` : `Equipment_Icon_${category}_Tier${tier}.png`;
+}
 
 /* ━━━ 상태 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 let GLOBAL_RAW_DATA = [];
@@ -87,19 +79,16 @@ async function autoInit() {
     const statusEl  = document.getElementById('load-status');
     const statusDot = document.getElementById('statusDot');
     try {
-        const res  = await fetch(API_URL);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        if (data.success) {
-            GLOBAL_RAW_DATA = data.farming_data;
-            statusEl.textContent  = '시스템 정상';
+        if (FARMING_DATA.length === 99) {
+            GLOBAL_RAW_DATA = FARMING_DATA;
+            statusEl.textContent  = '장비 99종 로드';
             statusDot.className   = 'ba-status-dot ok';
             document.getElementById('app-content').style.display = 'block';
             drawInventory();
             runAnalysis();
         } else throw new Error('API error');
     } catch (e) {
-        statusEl.textContent = e.message.startsWith('HTTP') ? `서버 오류 (${e.message})` : 'DB 연결 실패';
+        statusEl.textContent = e.message.startsWith('HTTP') ? `서버 오류 (${e.message})` : '장비 데이터 로드 실패';
         statusDot.className  = 'ba-status-dot err';
         console.error('[autoInit]', e);
     }
@@ -115,7 +104,18 @@ async function syncLoad() {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
         if (data.success) {
-            localStorage.setItem('ba_inv_data',    data.user.inv);
+            const incoming = JSON.parse(data.user.inv || '{}');
+            if (!incoming || Array.isArray(incoming) || typeof incoming !== 'object' || !Object.keys(incoming).length)
+                return showToast('저장된 인벤토리가 없어 현재 수량을 유지합니다.', 'warning');
+            // 같은 친구 코드의 이전 저장본에는 만능 설계도 키가 없다.
+            if (localStorage.getItem('ba_friend_code') === code) {
+                const current = JSON.parse(localStorage.getItem('ba_inv_data') || '{}');
+                for (const cat of CATEGORY_ORDER) {
+                    const key = `${cat}_T0`;
+                    if (key in current && !(key in incoming)) incoming[key] = current[key];
+                }
+            }
+            localStorage.setItem('ba_inv_data', JSON.stringify(incoming));
             localStorage.setItem('ba_hard_count',  data.user.hard);
             localStorage.setItem('ba_friend_code', code);
             drawInventory(); runAnalysis();
@@ -159,7 +159,8 @@ function drawInventory() {
         const k = `${cat}_T1`;
         const wrap = document.createElement('div');
         wrap.className = 'item-input';
-        const iconFile = ICON_MAP[cat][0];
+        wrap.title = FARMING_DATA.find(i => i.category === cat && i.tier === 1).name_ko;
+        const iconFile = iconFor(cat, 1);
         if (iconFile) {
             const img = document.createElement('img');
             img.src = `${BASE_IMG}/${iconFile}`;
@@ -189,17 +190,18 @@ function drawInventory() {
 
         const grid = document.createElement('div');
         grid.className = 'item-grid';
-        for (let t = 2; t <= 10; t++) {
+        for (const t of [2,3,4,5,6,7,8,9,10,0]) {
             const k = `${cat}_T${t}`;
             const wrap = document.createElement('div');
             wrap.className = 'item-input';
             const lbl = document.createElement('label');
-            lbl.textContent = `T${t}`; lbl.htmlFor = k;
-            const iconFile = ICON_MAP[cat][t-1];
+            wrap.title = FARMING_DATA.find(i => i.category === cat && i.tier === t).name_ko;
+            lbl.textContent = t ? `T${t}` : '만능'; lbl.htmlFor = k;
+            const iconFile = iconFor(cat, t);
             if (iconFile) {
                 const img = document.createElement('img');
                 img.src = `${BASE_IMG}/${iconFile}`;
-                img.alt = `T${t}`; img.className = 'item-icon'; img.loading = 'lazy';
+                img.alt = wrap.title; img.className = 'item-icon'; img.loading = 'lazy';
                 wrap.appendChild(img);
             }
             const inp = document.createElement('input');
@@ -217,7 +219,7 @@ function drawInventory() {
 
 /* ━━━ 인벤토리 변경 (debounce) ━━━━━━━━━━━━ */
 function onInventoryChange() {
-    const data = {};
+    const data = JSON.parse(localStorage.getItem('ba_inv_data') || '{}');
     document.querySelectorAll('.item-input input').forEach(el => {
         data[el.id] = Math.max(parseInt(el.value) || 0, 0);
     });
@@ -302,9 +304,9 @@ function runAnalysis() {
     area.innerHTML = `<div style="text-align:center;padding:40px;color:var(--ba-text-sub);font-weight:700">⏳ 분석 중...</div>`;
 
     requestAnimationFrame(() => {
-        const filteredData = excluded.length
-            ? GLOBAL_RAW_DATA.filter(item => !excluded.includes(item.tier))
-            : GLOBAL_RAW_DATA;
+        const universal = document.getElementById('universal').checked;
+        const filteredData = GLOBAL_RAW_DATA.filter(item => universal
+            ? item.tier === 0 : item.tier > 0 && !excluded.includes(item.tier));
         const allCounts  = filteredData.map(item => inv[`${item.category}_T${item.tier}`] || 0);
         const globalAvg  = allCounts.reduce((a,b) => a+b, 0) / (allCounts.length || 1);
         const globalMin  = allCounts.length ? Math.min(...allCounts) : 0;
@@ -323,7 +325,7 @@ function runAnalysis() {
                 if (isH && (hData[loc] || 0) >= 3) return;
                 if (!areaScores[loc]) areaScores[loc] = { drops:[], scoreDrops:[], isH, ap: isH?20:10, score:0, minCount:Infinity, maxTierOfMin:0, topItemInfo:'', scoreBreakdown:[] };
                 if (!areaScores[loc].drops.some(x => x.id === k)) {
-                    areaScores[loc].drops.push({ id:k, name:`${item.tier}T ${item.name_ko}`, rate:d.rates_percent[0], m: isH?mulH:mulN, tier:item.tier, category:item.category, count });
+                    areaScores[loc].drops.push({ id:k, name:`${item.tier ? item.tier+'T ' : ''}${item.name_ko}`, expected:d.expected, label:d.label, m: isH?mulH:mulN, tier:item.tier, category:item.category, count });
                 }
             });
         });
@@ -337,10 +339,10 @@ function runAnalysis() {
                 const isH = loc.includes('H');
                 if (!areaScores[loc]) return;
                 if (!areaScores[loc].scoreDrops.some(x => x.id === k)) {
-                    areaScores[loc].scoreDrops.push({ id:k, name:`${item.tier}T ${item.name_ko}`, rate:d.rates_percent[0], m: isH?mulH:mulN, tier:item.tier, category:item.category, count });
+                    areaScores[loc].scoreDrops.push({ id:k, name:`${item.tier ? item.tier+'T ' : ''}${item.name_ko}`, expected:d.expected, label:d.label, m: isH?mulH:mulN, tier:item.tier, category:item.category, count });
                 }
-                if (count < areaScores[loc].minCount) { areaScores[loc].minCount = count; areaScores[loc].maxTierOfMin = item.tier; areaScores[loc].topItemInfo = `${item.tier}T ${item.name_ko} (보유: ${count})`; }
-                else if (count === areaScores[loc].minCount && item.tier > areaScores[loc].maxTierOfMin) { areaScores[loc].maxTierOfMin = item.tier; areaScores[loc].topItemInfo = `${item.tier}T ${item.name_ko} (보유: ${count})`; }
+                if (count < areaScores[loc].minCount) { areaScores[loc].minCount = count; areaScores[loc].maxTierOfMin = item.tier; areaScores[loc].topItemInfo = `${item.tier ? item.tier+'T ' : ''}${item.name_ko} (보유: ${count})`; }
+                else if (count === areaScores[loc].minCount && item.tier > areaScores[loc].maxTierOfMin) { areaScores[loc].maxTierOfMin = item.tier; areaScores[loc].topItemInfo = `${item.tier ? item.tier+'T ' : ''}${item.name_ko} (보유: ${count})`; }
             });
         });
 
@@ -354,11 +356,11 @@ function runAnalysis() {
             let totalScore = 0;
             info.scoreDrops.forEach(drop => {
                 const c = drop.count, t = drop.tier;
-                const expQty = (drop.rate/100) * drop.m;
+                const expQty = drop.expected * drop.m;
                 const needRatio = 1 - (c-globalMin)/(globalRange+1);
                 let overflowPenalty = 1.0;
                 if (globalAvg > 0 && c > globalAvg*2.5) overflowPenalty = Math.max(1/(c/(globalAvg*2.5)), 0.05);
-                const itemScore = needRatio * overflowPenalty * (1+(t-1)*0.15) * expQty * (10/info.ap);
+                const itemScore = needRatio * overflowPenalty * (1+Math.max(t-1,0)*0.15) * expQty * (10/info.ap);
                 totalScore += itemScore;
                 info.scoreBreakdown.push({ name:drop.name, count:c, needRatio:needRatio.toFixed(2), overflow:overflowPenalty.toFixed(2), itemScore:itemScore.toFixed(3) });
             });
@@ -371,7 +373,7 @@ function runAnalysis() {
             };
         });
 
-        const allSorted = Object.entries(areaScores).filter(([,i]) => i.drops.length > 0).sort((a,b) => {
+        const allSorted = Object.entries(areaScores).filter(([,i]) => i.scoreDrops.length > 0).sort((a,b) => {
             if (Math.abs(b[1].score-a[1].score) > 0.0001) return b[1].score-a[1].score;
             if (a[1].minCount !== b[1].minCount) return a[1].minCount-b[1].minCount;
             return b[1].maxTierOfMin-a[1].maxTierOfMin;
@@ -459,7 +461,7 @@ function renderResults(allSorted, globalAvg, hData, filterMode, mulN, mulH) {
         });
 
         const itemListHtml = sortedDrops.map(u => {
-            const isOverflow  = globalAvg > 0 && u.count > globalAvg * 2.5;
+            const isOverflow  = (u.tier === 0) === document.getElementById("universal").checked && globalAvg > 0 && u.count > globalAvg * 2.5;
             const overflowTag = isOverflow ? `<span class="overflow-tag">⚠️ 과잉</span>` : '';
             const rowStyle    = isOverflow ? 'opacity:0.5;' : '';
             const qtyInfo     = u.m > 1 ? `<span class="qty-badge">${u.m}배 이벤트</span>` : '';
@@ -471,7 +473,7 @@ function renderResults(allSorted, globalAvg, hData, filterMode, mulN, mulH) {
                         <span class="item-qty">(보유 ${u.count})</span>
                         ${qtyInfo}
                     </div>
-                    <span class="drop-rate">드롭 확률 ${u.rate}%</span>
+                    <span class="drop-rate">${u.label} · 평균 ${+(u.expected*u.m).toFixed(4)}개</span>
                 </div>
             </div>`;
         }).join('');
@@ -536,19 +538,7 @@ function openModalForCard(loc, isH) {
         const row = document.createElement('div'); row.className = 'modal-item-row';
         const nd  = document.createElement('div'); nd.className = 'modal-item-name';
         // 아이콘 이미지
-        const MODAL_ICON_MAP = {
-            Hat:     ["Equipment_Icon_Hat_Tier1.png","Equipment_Icon_Hat_Tier2.png","Equipment_Icon_Hat_Tier3.png","Equipment_Icon_Hat_Tier4.png","Equipment_Icon_Hat_Tier5.png","Equipment_Icon_Hat_Tier6.png","Equipment_Icon_Hat_Tier7.png","Equipment_Icon_Hat_Tier8.png","Equipment_Icon_Hat_Tier9.png","Equipment_Icon_Hat_Tier10.png"],
-            Gloves:  ["Equipment_Icon_Gloves_Tier1.png","Equipment_Icon_Gloves_Tier2.png","Equipment_Icon_Gloves_Tier3.png","Equipment_Icon_Gloves_Tier4.png","Equipment_Icon_Gloves_Tier5.png","Equipment_Icon_Gloves_Tier6.png","Equipment_Icon_Gloves_Tier7.png","Equipment_Icon_Gloves_Tier8.png","Equipment_Icon_Gloves_Tier9.png","Equipment_Icon_Gloves_Tier10.png"],
-            Shoes:   ["Equipment_Icon_Shoes_Tier1.png","Equipment_Icon_Shoes_Tier2.png","Equipment_Icon_Shoes_Tier3.png","Equipment_Icon_Shoes_Tier4.png","Equipment_Icon_Shoes_Tier5.png","Equipment_Icon_Shoes_Tier6.png","Equipment_Icon_Shoes_Tier7.png","Equipment_Icon_Shoes_Tier8.png","Equipment_Icon_Shoes_Tier9.png","Equipment_Icon_Shoes_Tier10.png"],
-            Bag:     ["Equipment_Icon_Bag_Tier1.png","Equipment_Icon_Bag_Tier2.png","Equipment_Icon_Bag_Tier3.png","Equipment_Icon_Bag_Tier4.png","Equipment_Icon_Bag_Tier5.png","Equipment_Icon_Bag_Tier6.png","Equipment_Icon_Bag_Tier7.png","Equipment_Icon_Bag_Tier8.png","Equipment_Icon_Bag_Tier9.png","Equipment_Icon_Bag_Tier10.png"],
-            Badge:   ["Equipment_Icon_Badge_Tier1.png","Equipment_Icon_Badge_Tier2.png","Equipment_Icon_Badge_Tier3.png","Equipment_Icon_Badge_Tier4.png","Equipment_Icon_Badge_Tier5.png","Equipment_Icon_Badge_Tier6.png","Equipment_Icon_Badge_Tier7.png","Equipment_Icon_Badge_Tier8.png","Equipment_Icon_Badge_Tier9.png","Equipment_Icon_Badge_Tier10.png"],
-            Hairpin: ["Equipment_Icon_Hairpin_Tier1.png","Equipment_Icon_Hairpin_Tier2.png","Equipment_Icon_Hairpin_Tier3.png","Equipment_Icon_Hairpin_Tier4.png","Equipment_Icon_Hairpin_Tier5.png","Equipment_Icon_Hairpin_Tier6.png","Equipment_Icon_Hairpin_Tier7.png","Equipment_Icon_Hairpin_Tier8.png","Equipment_Icon_Hairpin_Tier9.png","Equipment_Icon_Hairpin_Tier10.png"],
-            Charm:   ["Equipment_Icon_Charm_Tier1.png","Equipment_Icon_Charm_Tier2.png","Equipment_Icon_Charm_Tier3.png","Equipment_Icon_Charm_Tier4.png","Equipment_Icon_Charm_Tier5.png","Equipment_Icon_Charm_Tier6.png","Equipment_Icon_Charm_Tier7.png","Equipment_Icon_Charm_Tier8.png","Equipment_Icon_Charm_Tier9.png","Equipment_Icon_Charm_Tier10.png"],
-            Watch:   ["Equipment_Icon_Watch_Tier1.png","Equipment_Icon_Watch_Tier2.png","Equipment_Icon_Watch_Tier3.png","Equipment_Icon_Watch_Tier4.png","Equipment_Icon_Watch_Tier5.png","Equipment_Icon_Watch_Tier6.png","Equipment_Icon_Watch_Tier7.png","Equipment_Icon_Watch_Tier8.png","Equipment_Icon_Watch_Tier9.png","Equipment_Icon_Watch_Tier10.png"],
-            Necklace:["Equipment_Icon_Necklace_Tier1.png","Equipment_Icon_Necklace_Tier2.png","Equipment_Icon_Necklace_Tier3.png","Equipment_Icon_Necklace_Tier4.png","Equipment_Icon_Necklace_Tier5.png","Equipment_Icon_Necklace_Tier6.png","Equipment_Icon_Necklace_Tier7.png","Equipment_Icon_Necklace_Tier8.png","Equipment_Icon_Necklace_Tier9.png","Equipment_Icon_Necklace_Tier10.png"],
-        };
-        const BASE_IMG = "https://raw.githubusercontent.com/GuestGhost/Blue-Archive-Img/refs/heads/main/images";
-        const modalIconFile = MODAL_ICON_MAP[drop.category] && MODAL_ICON_MAP[drop.category][drop.tier - 1];
+        const modalIconFile = iconFor(drop.category, drop.tier);
         if (modalIconFile) {
             const mimg = document.createElement('img');
             mimg.src = `${BASE_IMG}/${modalIconFile}`;
@@ -556,7 +546,7 @@ function openModalForCard(loc, isH) {
             nd.appendChild(mimg);
         }
         const ndText = document.createElement('div');
-        ndText.innerHTML = `<span>${drop.name}</span><small>드롭률 ${drop.rate}% ${drop.m>1?`(x${drop.m}배)`:''} · 보유: ${cc}개</small>`;
+        ndText.innerHTML = `<span>${drop.name}</span><small>${drop.label} ${drop.m>1?`(x${drop.m}배)`:''} · 보유: ${cc}개</small>`;
         nd.appendChild(ndText);
         const inp = document.createElement('input');
         inp.type='number'; inp.className='modal-item-input'; inp.value='0'; inp.min='0';
@@ -943,9 +933,9 @@ function scEquipOptions(selectedKey) {
     let html = '<option value="">-- 장비 선택 --</option>';
     for (const cat of CATEGORY_ORDER) {
         html += `<optgroup label="${CATEGORIES[cat]}">`;
-        for (let t = 1; t <= 10; t++) {
+        for (let t = 0; t <= 10; t++) {
             const key = `${cat}_T${t}`;
-            html += `<option value="${key}"${key === selectedKey ? ' selected' : ''}>${CATEGORIES[cat]} T${t}</option>`;
+            html += `<option value="${key}"${key === selectedKey ? ' selected' : ''}>${CATEGORIES[cat]} ${t ? 'T'+t : '만능 설계도'}</option>`;
         }
         html += '</optgroup>';
     }

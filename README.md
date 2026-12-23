@@ -61,3 +61,11 @@ window.addEventListener('message', function(e) {
 });
 </script>
 ```
+
+## 2026-12-23 한국어 장비 데이터
+압축을 풀고 index.html을 열어 확인합니다. 기존 저장소 적용 시 index.html, app.js, farming.js를 함께 교체합니다.
+추천은 farming.js의 고정 데이터로 동작하고 친구 코드 저장·조회만 기존 API를 사용합니다.
+ItemData.csv를 수정한 뒤 python convert.py ItemData.csv 명령으로 farming.js를 다시 만듭니다.
+시트의 tier 0은 만능 설계도를 구별하기 위한 내부 값입니다. drops_json의 m은 임무, r은 하나 이상 획득할 확률(%), expected는 1회 기대 수량, label은 기본 보상 설명입니다. 기존 API는 추가 필드를 전달하지 않으므로 시트만 교체하면 새 계산이 적용되지 않습니다.
+일반 임무 150개와 하드 90개 중 장비가 나오는 160개를 사용합니다. 최초 보상과 별도 도전 임무를 제외했습니다. 만능은 별도 추천하며 보유량을 티어별 설계도로 자동 환산하지 않습니다.
+출처 [장비](https://schaledb.com/data/kr/equipment.min.json), [임무](https://schaledb.com/data/kr/stages.min.json), [위키](https://bluearchive.wiki/wiki/Equipment)

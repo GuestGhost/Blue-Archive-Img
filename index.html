@@ -89,6 +89,10 @@
       <span class="cap-desc">초과 시 이 값으로 인식 · 0이면 그대로</span>
     </div>
 
+    <label class="cap-wrap"><input type="checkbox" id="universal" onchange="runAnalysis()">
+      <span class="cap-label">만능 설계도만 추천</span>
+      <span class="cap-desc">기본 추천은 T1~T10 기준입니다. 만능 추천에는 티어 제외 설정이 적용되지 않습니다.</span>
+    </label>
     <!-- 분석 배제 티어 선택 -->
     <div class="cap-wrap" style="flex-direction:column;align-items:flex-start;gap:10px">
       <div style="display:flex;align-items:center;gap:8px;width:100%">
@@ -128,6 +132,7 @@
   </div>
 </div>
 
-<script src="app.js"></script>
+<script src="farming.js?v=20261223"></script>
+<script src="app.js?v=20261223"></script>
 </body>
 </html>
