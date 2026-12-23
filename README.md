@@ -64,8 +64,13 @@ window.addEventListener('message', function(e) {
 
 ## 2026-12-23 한국어 장비 데이터
 압축을 풀고 index.html을 열어 확인합니다. 기존 저장소 적용 시 index.html, app.js, farming.js를 함께 교체합니다.
-추천은 farming.js의 고정 데이터로 동작하고 친구 코드 저장·조회만 기존 API를 사용합니다.
-ItemData.csv를 수정한 뒤 python convert.py ItemData.csv 명령으로 farming.js를 다시 만듭니다.
-시트의 tier 0은 만능 설계도를 구별하기 위한 내부 값입니다. drops_json의 m은 임무, r은 하나 이상 획득할 확률(%), expected는 1회 기대 수량, label은 기본 보상 설명입니다. 기존 API는 추가 필드를 전달하지 않으므로 시트만 교체하면 새 계산이 적용되지 않습니다.
+ItemData 시트를 저장하면 접속 시와 열린 탭에서 5분마다 다시 조회합니다. 1분 이상 지난 뒤 탭에 복귀해도 확인합니다. farming.js와 ItemData.csv는 비상용 배포 당시 자료입니다. 평소에는 재생성할 필요가 없습니다.
+기존 category와 tier 조합 99개는 저장 키이므로 유지하세요. tier 0은 만능입니다. 새 분류 또는 티어 도입 시 화면과 검증 규칙도 변경해야 합니다.
+drops_json 예시
+```json
+[{"m":"1-1","r":30},{"m":"4-1H","r":100,"expected":2.4,"label":"2개 확정 + 1개(40%)"}]
+```
+m은 임무, r은 획득 확률(%)입니다. 단일 1개 보상은 m과 r만 두면 됩니다. expected가 있으면 추천 계산에 우선 사용하며 label은 표시 문구입니다. 기존 복합 보상 변경 시 세 값을 함께 수정하세요. 임무가 없으면 빈 배열을 입력하세요.
+API 오류나 중복, 누락, 잘못된 형식이 있으면 마지막 정상 데이터 또는 내장 자료를 유지합니다. 장비 캐시와 인벤토리는 별도로 저장합니다.
 일반 임무 150개와 하드 90개 중 장비가 나오는 160개를 사용합니다. 최초 보상과 별도 도전 임무를 제외했습니다. 만능은 별도 추천하며 보유량을 티어별 설계도로 자동 환산하지 않습니다.
 출처 [장비](https://schaledb.com/data/kr/equipment.min.json), [임무](https://schaledb.com/data/kr/stages.min.json), [위키](https://bluearchive.wiki/wiki/Equipment)

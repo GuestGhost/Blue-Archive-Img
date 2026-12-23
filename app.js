@@ -75,23 +75,90 @@ window.addEventListener('load', () => {
 });
 
 /* ━━━ API: 초기 로드 ━━━━━━━━━━━━━━━━━━━━━━ */
-async function autoInit() {
-    const statusEl  = document.getElementById('load-status');
-    const statusDot = document.getElementById('statusDot');
+const ITEM_CACHE = 'ba_items_v1';
+const REFRESH_MS = 5 * 60 * 1000;
+let fetchingItems = false, lastAttempt = 0;
+
+function validateItems(rows) {
+    const missing = new Set(FARMING_DATA.map(i => i.category + '_' + i.tier));
+    if (!Array.isArray(rows) || rows.length !== missing.size) throw Error('장비 수 불일치');
+    const validText = s => typeof s === 'string' && s.trim() && !/[<>]/.test(s);
+    return rows.map(({category, tier, name_ko, mission_drops}) => {
+        if (!CATEGORY_ORDER.includes(category) || !Number.isInteger(tier) ||
+            !missing.delete(category + '_' + tier) || !validText(name_ko) || !Array.isArray(mission_drops))
+            throw Error('장비 정보 오류');
+        const seen = new Set();
+        const drops = mission_drops.map(d => {
+            const rate = d.rates_percent?.[0];
+            const expected = d.expected === undefined ? rate / 100 : d.expected;
+            const label = d.label ?? (rate + '%');
+            if (typeof d.mission !== 'string' || !/^[1-9]\d*-[1-9]\d*H?$/.test(d.mission) ||
+                seen.has(d.mission) || !Number.isFinite(rate) || rate < 0 || rate > 100 ||
+                !Number.isFinite(expected) || expected < 0 || !validText(label))
+                throw Error('보상 정보 오류');
+            seen.add(d.mission);
+            return {mission:d.mission, expected, label, rates_percent:[rate]};
+        });
+        return {category,tier,name_ko,mission_drops:drops};
+    });
+}
+
+function itemStatus(text, ok) {
+    document.getElementById('load-status').textContent = text;
+    document.getElementById('statusDot').className = 'ba-status-dot ' + (ok ? 'ok' : 'err');
+}
+
+async function refreshItems() {
+    if (fetchingItems || document.hidden) return;
+    fetchingItems = true;
+    lastAttempt = Date.now();
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15000);
     try {
-        if (FARMING_DATA.length === 99) {
-            GLOBAL_RAW_DATA = FARMING_DATA;
-            statusEl.textContent  = '장비 99종 로드';
-            statusDot.className   = 'ba-status-dot ok';
-            document.getElementById('app-content').style.display = 'block';
-            drawInventory();
+        const res = await fetch(API_URL, {cache:'no-store', signal:controller.signal});
+        if (!res.ok) throw Error('시트 연결 오류');
+        const payload = await res.json();
+        if (!payload.success) throw Error('시트 응답 오류');
+        const items = validateItems(payload.farming_data);
+        const json = JSON.stringify(items);
+        if (json !== JSON.stringify(GLOBAL_RAW_DATA)) {
+            GLOBAL_RAW_DATA = items;
+            try { localStorage.setItem(ITEM_CACHE, json); } catch { /* 저장 공간 부족 시 메모리만 사용 */ }
+            // 입력 중인 수량과 열려 있는 소탕 창은 다시 그리지 않는다.
+            for (const item of items) {
+                const wrap = document.getElementById(item.category + '_T' + item.tier)?.closest('.item-input');
+                if (wrap) {
+                    wrap.title = item.name_ko;
+                    const img = wrap.querySelector('img');
+                    if (img) img.alt = item.name_ko;
+                }
+            }
             runAnalysis();
-        } else throw new Error('API error');
+        }
+        itemStatus('시트 동기화 완료', true);
     } catch (e) {
-        statusEl.textContent = e.message.startsWith('HTTP') ? `서버 오류 (${e.message})` : '장비 데이터 로드 실패';
-        statusDot.className  = 'ba-status-dot err';
-        console.error('[autoInit]', e);
+        itemStatus('시트 오류 · 이전 자료 사용', false);
+        console.warn('장비 갱신 실패', e.message);
+    } finally {
+        clearTimeout(timer);
+        fetchingItems = false;
     }
+}
+
+function autoInit() {
+    GLOBAL_RAW_DATA = FARMING_DATA;
+    try {
+        const cached = localStorage.getItem(ITEM_CACHE);
+        if (cached) GLOBAL_RAW_DATA = validateItems(JSON.parse(cached));
+    } catch { /* 손상된 캐시는 무시 */ }
+    document.getElementById('app-content').style.display = 'block';
+    drawInventory();
+    runAnalysis();
+    refreshItems();
+    setInterval(refreshItems, REFRESH_MS);
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && Date.now() - lastAttempt > 60000) refreshItems();
+    });
 }
 
 /* ━━━ API: 불러오기 ━━━━━━━━━━━━━━━━━━━━━━━ */
@@ -159,7 +226,7 @@ function drawInventory() {
         const k = `${cat}_T1`;
         const wrap = document.createElement('div');
         wrap.className = 'item-input';
-        wrap.title = FARMING_DATA.find(i => i.category === cat && i.tier === 1).name_ko;
+        wrap.title = GLOBAL_RAW_DATA.find(i => i.category === cat && i.tier === 1).name_ko;
         const iconFile = iconFor(cat, 1);
         if (iconFile) {
             const img = document.createElement('img');
@@ -195,7 +262,7 @@ function drawInventory() {
             const wrap = document.createElement('div');
             wrap.className = 'item-input';
             const lbl = document.createElement('label');
-            wrap.title = FARMING_DATA.find(i => i.category === cat && i.tier === t).name_ko;
+            wrap.title = GLOBAL_RAW_DATA.find(i => i.category === cat && i.tier === t).name_ko;
             lbl.textContent = t ? `T${t}` : '만능'; lbl.htmlFor = k;
             const iconFile = iconFor(cat, t);
             if (iconFile) {
