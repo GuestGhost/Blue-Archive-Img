@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Blue Archive 파밍 효율 도우미</title>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Noto+Sans+KR:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@2/dist/tesseract.min.js"></script>
+<link rel="stylesheet" href="style.css?v=scan20261224">
+<script src="ocr/tesseract.min.js"></script>
 </head>
 <body>
 
@@ -51,18 +51,21 @@
     <div class="auth-notice">⚠️ 비밀번호나 개인정보 대신 공개용 코드 또는 친구코드를 사용하세요.</div>
   </div>
 
-  <!-- 화면 인식: 개발 중 (비활성화) -->
-  <!-- TODO: 화면 공유 자동 인식 기능 추후 재개 -->
-  <div style="display:none">
-    <video id="sc-video" autoplay muted playsinline></video>
-    <canvas id="sc-canvas"></canvas>
-    <canvas id="sc-display"></canvas>
-    <div id="sc-sel-overlay"></div>
-    <div id="sc-live"></div>
-    <div id="sc-select-wrap"></div>
-    <div id="sc-result"></div>
-  </div>
-
+<section class="sc-card" id="scan">
+ <div class="sc-intro"><div class="sc-intro-text"><strong>장비 연속 스캔 · 베타</strong><br>전체 화면을 공유한 뒤 게임 목록을 멈추지 않고 천천히 내리세요. 너무 빠른 스크롤은 일부 장비를 놓칠 수 있습니다. 스캔 종료 또는 브라우저 공유 중지 후 한 번에 반영하세요. 이미지는 브라우저에서만 처리합니다.</div>
+ <button class="ba-btn ba-btn-primary" id="scanStart">스캔 시작</button>
+ <label class="ba-btn ba-btn-ghost">스크린샷 선택 (여러 장 가능)<input type="file" id="gameFile" multiple accept="image/png,image/jpeg,image/webp" hidden></label>
+ <button class="ba-btn ba-btn-ghost" id="demo">숫자 연습</button></div>
+ <div id="scanPanel" hidden>
+ <div class="sc-intro scanTools"><strong id="scanCount" hidden></strong>
+ <span class="sc-intro-text">16:9 장비 화면 · 우측 목록의 온전한 행만 인식합니다.</span>
+ <button class="ba-btn ba-btn-ghost" id="scanClose">닫기</button></div>
+ <video id="feed" muted autoplay playsinline hidden></video>
+ <div id="stage"><canvas id="still" hidden></canvas></div>
+ <div id="scanStatus" role="status"></div>
+ <div id="sc-result"></div>
+ </div>
+</section>
   <!-- 앱 본문 -->
   <div id="app-content" style="display:none;">
 
@@ -132,7 +135,9 @@
   </div>
 </div>
 
-<script src="farming.js?v=20261223"></script>
-<script src="app.js?v=20261223-2"></script>
+<script src="farming.js?v=2398037"></script>
+<script src="app.js?v=scan20261224"></script>
+<script src="digits.js"></script><script src="card-features.js"></script><script src="tiers.js"></script><script src="match.js"></script><script src="scan.js"></script>
 </body>
 </html>
+

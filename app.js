@@ -667,355 +667,13 @@ function confirmModal() {
     showToast('✅ 반영 완료! 분석 결과가 갱신되었습니다.', 'success');
 }
 
-/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   화면 인식 (OpenCV.js + Tesseract worker)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
-let _scStream   = null;
-let _scWorker   = null;
-let _scWorkerReady = false;
-let _cvReady    = false;
-
-// OpenCV 로드 완료 감지
-(function waitCV() {
-    if (typeof cv !== 'undefined' && cv.Mat) { _cvReady = true; return; }
-    const t = setInterval(() => {
-        if (typeof cv !== 'undefined') {
-            clearInterval(t);
-            if (cv.Mat) { _cvReady = true; }
-            else { cv['onRuntimeInitialized'] = () => { _cvReady = true; }; }
-        }
-    }, 300);
-})();
-
-async function scInitWorker() {
-    if (_scWorkerReady) return true;
-    try {
-        _scWorker = Tesseract.createWorker({ logger: () => {} });
-        await _scWorker.load();
-        await _scWorker.loadLanguage('eng');
-        await _scWorker.initialize('eng');
-        await _scWorker.setParameters({
-            tessedit_char_whitelist: '0123456789xXkK',
-            tessedit_pageseg_mode: '7',
-        });
-        _scWorkerReady = true;
-        return true;
-    } catch(e) {
-        console.warn('[Tesseract worker]', e);
-        _scWorker = null;
-        return false;
-    }
-}
-
-function scParseQty(text) {
-    const clean = text.replace(/\s/g, '');
-    // x1070 / X14K / 1070 / 14K 등 처리
-    const m = clean.match(/[xX]?(\d[\d,.]*)([Kk])?/);
-    if (!m) return null;
-    let n = parseFloat(m[1].replace(/,/g, ''));
-    if (isNaN(n) || n <= 0) return null;
-    if (m[2]) n *= 1000;
-    return Math.round(n);
-}
-
-// OpenCV로 열 수 자동 감지, 실패 시 5 반환
-function scDetectCols(srcCanvas, x1, y1, x2, y2) {
-    if (!_cvReady || typeof cv === 'undefined' || !cv.Mat) return 5;
-    try {
-        const w = Math.round(x2 - x1);
-        const h = Math.round(y2 - y1);
-        const tmp = document.createElement('canvas');
-        tmp.width = w; tmp.height = h;
-        tmp.getContext('2d').drawImage(srcCanvas, Math.round(x1), Math.round(y1), w, h, 0, 0, w, h);
-
-        const src  = cv.imread(tmp);
-        const gray = new cv.Mat();
-        cv.cvtColor(src, gray, cv.COLOR_RGBA2GRAY);
-
-        // 수직 방향 평균 투영 → 열 경계(어두운 골) 탐지
-        const proj = new cv.Mat();
-        cv.reduce(gray, proj, 0, cv.REDUCE_AVG, cv.CV_32F);
-        const data = proj.data32F;
-
-        let valleys = 0;
-        const minGap = Math.floor(w / 10);
-        let lastValley = -minGap;
-        for (let i = 2; i < data.length - 2; i++) {
-            if (data[i] < data[i-1] - 8 && data[i] < data[i+1] - 8 && i - lastValley > minGap) {
-                valleys++;
-                lastValley = i;
-            }
-        }
-
-        src.delete(); gray.delete(); proj.delete();
-        const detected = valleys + 1;
-        return (detected >= 3 && detected <= 8) ? detected : 5;
-    } catch(e) {
-        console.warn('[CV cols]', e);
-        return 5;
-    }
-}
-
-/* 셀 높이 자동 측정 — 티어 뱃지(진한 파란 원) 위치 기반 */
-function scMeasureCellHeight(ctx, x1, y1, x2, y2, cellW) {
-    const fullH = Math.round(y2 - y1);
-    const badgeCentersY = [];
-
-    for (let col = 0; col < 5; col++) {
-        // 뱃지는 각 셀 왼쪽 15% 지점에 위치
-        const sampleX = Math.round(x1 + (col + 0.15) * cellW);
-        if (sampleX >= x2) continue;
-        const imgData = ctx.getImageData(sampleX, Math.round(y1), 1, fullH);
-        const data = imgData.data;
-        let inBadge = false, badgeStart = -1;
-        for (let py = 0; py < fullH; py++) {
-            const idx = py * 4;
-            const r = data[idx], g = data[idx+1], b = data[idx+2];
-            // 진한 파란색: R<100, G<180, B>140, B가 R의 1.8배 이상
-            const isBadge = r < 100 && g < 180 && b > 140 && b > r * 1.8;
-            if (isBadge && !inBadge) { inBadge = true; badgeStart = py; }
-            if (!isBadge && inBadge) {
-                badgeCentersY.push((badgeStart + py) / 2);
-                inBadge = false;
-            }
-        }
-    }
-
-    if (badgeCentersY.length < 2) return cellW * 1.1; // 폴백
-
-    badgeCentersY.sort((a, b) => a - b);
-    const gaps = [];
-    for (let i = 1; i < badgeCentersY.length; i++) {
-        const gap = badgeCentersY[i] - badgeCentersY[i-1];
-        if (gap > cellW * 0.5 && gap < cellW * 2.2) gaps.push(gap);
-    }
-    if (!gaps.length) return cellW * 1.1;
-    gaps.sort((a, b) => a - b);
-    return gaps[Math.floor(gaps.length / 2)]; // 중앙값
-}
-
-/* 수량 텍스트 자동 탐지: 지정 영역 내 밝은 픽셀 bbox 반환 */
-function scFindTextBounds(srcCanvas, rx, ry, rw, rh) {
-    const ctx = srcCanvas.getContext('2d', { willReadFrequently: true });
-    const id  = ctx.getImageData(Math.round(rx), Math.round(ry), Math.round(rw), Math.round(rh));
-    const d   = id.data;
-
-    // 영역 평균 밝기 → 적응형 임계값 (텍스트는 배경보다 밝음)
-    let sum = 0;
-    for (let i = 0; i < d.length; i += 4) sum += (d[i] + d[i+1] + d[i+2]) / 3;
-    const avg = sum / (d.length / 4);
-    const thr = Math.min(220, Math.max(160, avg + 45));
-
-    let minX = rw, maxX = 0, minY = rh, maxY = 0, found = false;
-    for (let y = 0; y < Math.round(rh); y++) {
-        for (let x = 0; x < Math.round(rw); x++) {
-            const i = (y * Math.round(rw) + x) * 4;
-            if ((d[i] + d[i+1] + d[i+2]) / 3 >= thr) {
-                if (x < minX) minX = x;
-                if (x > maxX) maxX = x;
-                if (y < minY) minY = y;
-                if (y > maxY) maxY = y;
-                found = true;
-            }
-        }
-    }
-    if (!found || maxX - minX < 5 || maxY - minY < 3) return null;
-    const pad = 4;
-    return {
-        x: rx + Math.max(0, minX - pad),
-        y: ry + Math.max(0, minY - pad),
-        w: Math.min(rw, maxX - minX + pad * 2 + 1),
-        h: Math.min(rh, maxY - minY + pad * 2 + 1),
-    };
-}
-
-
-async function startScreenCapture() {
-    if (!navigator.mediaDevices?.getDisplayMedia) {
-        showToast('이 브라우저는 화면 공유를 지원하지 않습니다. Chrome을 사용하세요.', 'error');
-        return;
-    }
-    try {
-        _scStream = await navigator.mediaDevices.getDisplayMedia({ video: { displaySurface: 'window' }, audio: false });
-        const video = document.getElementById('sc-video');
-        video.srcObject = _scStream;
-        await new Promise(r => { video.onloadedmetadata = r; });
-        video.play();
-        document.getElementById('sc-live').style.display = 'block';
-        _scStream.getVideoTracks()[0].addEventListener('ended', stopScreenCapture);
-        showToast('게임 장비 목록 화면으로 이동 후 [캡처 & 분석]을 누르세요.', 'info', 4000);
-        scInitWorker(); // 백그라운드에서 Tesseract 워커 준비
-    } catch(e) {
-        if (e.name !== 'NotAllowedError' && e.name !== 'AbortError')
-            showToast('화면 공유 오류: ' + e.message, 'error');
-    }
-}
-
-function stopScreenCapture() {
-    if (_scStream) { _scStream.getTracks().forEach(t => t.stop()); _scStream = null; }
-    ['sc-live','sc-select-wrap','sc-result'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.style.display = 'none';
-    });
-}
-
-function scCaptureFrame() {
-    const video = document.getElementById('sc-video');
-    if (!video.videoWidth) return showToast('화면 공유 대기 중입니다.', 'warning');
-    const canvas = document.getElementById('sc-canvas');
-    canvas.width = video.videoWidth;
-    canvas.height = video.videoHeight;
-    canvas.getContext('2d').drawImage(video, 0, 0);
-
-    const displayCanvas = document.getElementById('sc-display');
-    const maxW = Math.min(700, (document.querySelector('.page-wrap')?.offsetWidth || 700) - 40);
-    const scale = Math.min(1, maxW / canvas.width);
-    displayCanvas.width = Math.round(canvas.width * scale);
-    displayCanvas.height = Math.round(canvas.height * scale);
-    displayCanvas._scScale = scale;
-    displayCanvas.getContext('2d').drawImage(canvas, 0, 0, displayCanvas.width, displayCanvas.height);
-
-    document.getElementById('sc-select-wrap').style.display = 'block';
-    document.getElementById('sc-result').style.display = 'none';
-    scInitDrag(displayCanvas);
-    showToast('장비 그리드 영역을 드래그로 선택하세요.', 'info');
-}
-
-function scInitDrag(dc) {
-    const overlay = document.getElementById('sc-sel-overlay');
-    let dragging = false, sx = 0, sy = 0;
-
-    const getPos = (e) => {
-        const r = dc.getBoundingClientRect();
-        const src = e.touches ? e.touches[0] : e;
-        return [
-            Math.max(0, Math.min(src.clientX - r.left, dc.width)),
-            Math.max(0, Math.min(src.clientY - r.top,  dc.height))
-        ];
-    };
-    const updateOverlay = (ex, ey) => {
-        Object.assign(overlay.style, {
-            display:'block',
-            left:  `${Math.min(sx,ex)}px`, top:    `${Math.min(sy,ey)}px`,
-            width: `${Math.abs(ex-sx)}px`, height: `${Math.abs(ey-sy)}px`
-        });
-    };
-    const finish = async (ex, ey) => {
-        dragging = false;
-        const scale = dc._scScale || 1;
-        const [x1,y1] = [Math.min(sx,ex)/scale, Math.min(sy,ey)/scale];
-        const [x2,y2] = [Math.max(sx,ex)/scale, Math.max(sy,ey)/scale];
-        if (x2-x1 < 80 || y2-y1 < 40) { showToast('영역이 너무 작습니다. 다시 선택하세요.','warning'); return; }
-        await scProcessGrid(x1, y1, x2, y2);
-    };
-
-    dc.onmousedown  = (e) => { e.preventDefault(); [sx,sy]=getPos(e); dragging=true; overlay.style.display='none'; };
-    dc.onmousemove  = (e) => { if (dragging) updateOverlay(...getPos(e)); };
-    dc.onmouseup    = (e) => { if (dragging) finish(...getPos(e)); };
-    dc.ontouchstart = (e) => { e.preventDefault(); [sx,sy]=getPos(e); dragging=true; };
-    dc.ontouchmove  = (e) => { e.preventDefault(); if (dragging) updateOverlay(...getPos(e)); };
-    dc.ontouchend   = (e) => { if (dragging) finish(...getPos({ touches: e.changedTouches })); };
-}
-
-async function scProcessGrid(x1, y1, x2, y2) {
-    setLoading(true);
-    const srcCanvas = document.getElementById('sc-canvas');
-    const srcCtx    = srcCanvas.getContext('2d', { willReadFrequently: true });
-    try {
-        const workerOk = await scInitWorker();
-        const cols  = scDetectCols(srcCanvas, x1, y1, x2, y2);
-        const cellW = (x2 - x1) / cols;
-        const cellH = scMeasureCellHeight(srcCtx, x1, y1, x2, y2, cellW);
-        const rows  = Math.max(1, Math.round((y2 - y1) / cellH));
-
-        console.log(`[SC] grid ${rows}행 × ${cols}열  cell ${cellW.toFixed(0)}×${cellH.toFixed(0)}`);
-
-        const detected = [];
-        const tmpOcr   = document.createElement('canvas');
-        const tmpThumb = document.createElement('canvas');
-
-        for (let r = 0; r < rows; r++) {
-            for (let c = 0; c < cols; c++) {
-                const cx = Math.round(x1 + c * cellW);
-                const cy = Math.round(y1 + r * cellH);
-                const cw = Math.round(cellW);
-                const ch = Math.round(cellH);
-                if (cx + cw > srcCanvas.width || cy + ch > srcCanvas.height) continue;
-
-                // 슬롯 썸네일
-                tmpThumb.width = 52; tmpThumb.height = 52;
-                tmpThumb.getContext('2d').drawImage(srcCanvas, cx, cy, cw, ch, 0, 0, 52, 52);
-                const thumbURL = tmpThumb.toDataURL('image/jpeg', 0.75);
-
-                // 수량 OCR 영역: 하단 30%, 우측 62%
-                const qx = cx + Math.round(cw * 0.36);
-                const qy = cy + Math.round(ch * 0.67);
-                const qw = Math.round(cw * 0.62);
-                const qh = Math.round(ch * 0.30);
-                const S  = 3;
-                tmpOcr.width  = qw * S;
-                tmpOcr.height = qh * S;
-
-                const oCtx = tmpOcr.getContext('2d', { willReadFrequently: true });
-                oCtx.fillStyle = '#fff';
-                oCtx.fillRect(0, 0, tmpOcr.width, tmpOcr.height);
-                oCtx.drawImage(srcCanvas, qx, qy, qw, qh, 0, 0, tmpOcr.width, tmpOcr.height);
-
-                // 이진화: 밝은 글씨(흰색) → 검정, 어두운 배경 → 흰색
-                const id = oCtx.getImageData(0, 0, tmpOcr.width, tmpOcr.height);
-                for (let i = 0; i < id.data.length; i += 4) {
-                    const avg = (id.data[i] + id.data[i+1] + id.data[i+2]) / 3;
-                    const v = avg > 140 ? 0 : 255;
-                    id.data[i] = id.data[i+1] = id.data[i+2] = v;
-                }
-                oCtx.putImageData(id, 0, 0);
-
-                let qty = 0;
-                try {
-                    if (workerOk && _scWorker) {
-                        const { data: { text } } = await _scWorker.recognize(tmpOcr);
-                        console.log(`[SC OCR] r${r}c${c} "${text.trim()}"`);
-                        qty = scParseQty(text) ?? 0;
-                    } else {
-                        const res = await Tesseract.recognize(tmpOcr, 'eng', { logger: () => {} });
-                        const text = res.data?.text ?? res.text ?? '';
-                        console.log(`[SC OCR fallback] r${r}c${c} "${text.trim()}"`);
-                        qty = scParseQty(text) ?? 0;
-                    }
-                } catch(e) { console.warn('[SC OCR]', e); }
-
-                detected.push({ r, c, thumb: thumbURL, qty, key: '' });
-            }
-        }
-        scRenderResults(detected);
-    } catch(e) {
-        showToast('분석 오류: ' + e.message, 'error');
-        console.error('[scProcessGrid]', e);
-    } finally {
-        setLoading(false);
-    }
-}
-
-function scEquipOptions(selectedKey) {
-    let html = '<option value="">-- 장비 선택 --</option>';
-    for (const cat of CATEGORY_ORDER) {
-        html += `<optgroup label="${CATEGORIES[cat]}">`;
-        for (let t = 0; t <= 10; t++) {
-            const key = `${cat}_T${t}`;
-            html += `<option value="${key}"${key === selectedKey ? ' selected' : ''}>${CATEGORIES[cat]} ${t ? 'T'+t : '만능 설계도'}</option>`;
-        }
-        html += '</optgroup>';
-    }
-    return html;
-}
-
 function scRenderResults(items) {
     const el = document.getElementById('sc-result');
     if (!items.length) {
         el.innerHTML = `<div style="text-align:center;padding:20px;color:var(--ba-red);font-weight:700;line-height:2">
-            ⚠️ 슬롯을 감지하지 못했습니다.<br>
+            ⚠️ 일치하는 장비가 없습니다.<br>
             <span style="color:var(--ba-text-sub);font-size:12px;font-weight:600">
-              장비 목록 화면인지 확인하고, 아이콘 전체가 포함되도록 드래그하세요.
+              장비 목록 화면인지 확인하고, 전체 화면으로 다시 스캔하세요.
             </span></div>`;
         el.style.display = 'block';
         return;
@@ -1027,10 +685,9 @@ function scRenderResults(items) {
           <img src="${item.thumb}" style="width:50px;height:50px;object-fit:cover;border-radius:7px;border:1.5px solid var(--ba-border);display:block">
         </td>
         <td style="padding:6px 8px">
-          <select data-sc-idx="${idx}"
-            style="width:100%;padding:5px 6px;border:1.5px solid var(--ba-border);border-radius:8px;font-size:12px;font-weight:700;color:var(--ba-navy);background:var(--ba-paper2);outline:none">
-            ${scEquipOptions(item.key)}
-          </select>
+          ${item.key ? `<label class="scan-match">
+            <input type="checkbox" data-sc-idx="${idx}" value="${item.key}" ${item.qty && !item.estimated && !item.review && !item.duplicate ? 'checked' : ''}>
+            <span data-scan-name></span></label>` : '숫자 연습'}
         </td>
         <td style="padding:6px 8px;width:90px">
           <input type="number" min="0" value="${item.qty}" data-sc-qty="${idx}"
@@ -1041,14 +698,14 @@ function scRenderResults(items) {
     el.innerHTML = `
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap">
         <span style="font-size:13px;font-weight:800;color:var(--ba-navy)">📋 인식 결과</span>
-        <span style="font-size:12px;color:var(--ba-text-sub);font-weight:600">${items.length}개 슬롯 · 장비를 선택하고 수량을 확인 후 반영하세요</span>
+        <span style="font-size:12px;color:var(--ba-text-sub);font-weight:600">${items.length}개 항목 · 수량을 확인하고 반영할 장비만 체크하세요</span>
       </div>
       <div style="border:1.5px solid var(--ba-border);border-radius:12px;overflow:hidden;margin-bottom:12px">
         <table style="width:100%;border-collapse:collapse">
           <thead style="background:var(--ba-paper2)">
             <tr>
               <th style="padding:7px 8px;text-align:left;font-size:11px;color:var(--ba-text-sub);font-weight:700">화면</th>
-              <th style="padding:7px 8px;text-align:left;font-size:11px;color:var(--ba-text-sub);font-weight:700">장비 선택</th>
+              <th style="padding:7px 8px;text-align:left;font-size:11px;color:var(--ba-text-sub);font-weight:700">인식 장비</th>
               <th style="padding:7px 8px;text-align:left;font-size:11px;color:var(--ba-text-sub);font-weight:700">수량</th>
             </tr>
           </thead>
@@ -1056,30 +713,10 @@ function scRenderResults(items) {
         </table>
       </div>
       <button class="ba-btn ba-btn-primary" style="width:100%;padding:13px;border-radius:12px" onclick="scApply()">
-        ✅ 인벤토리에 반영
+        ✅ 체크한 장비만 반영
       </button>`;
     el.style.display = 'block';
     el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-}
-
-function scApply() {
-    const inv = JSON.parse(localStorage.getItem('ba_inv_data') || '{}');
-    let count = 0, skipped = 0;
-    document.querySelectorAll('#sc-result select[data-sc-idx]').forEach(sel => {
-        const idx = sel.getAttribute('data-sc-idx');
-        const key = sel.value;
-        const qtyEl = document.querySelector(`#sc-result input[data-sc-qty="${idx}"]`);
-        if (!key || !qtyEl) { skipped++; return; }
-        const val = Math.max(parseInt(qtyEl.value) || 0, 0);
-        inv[key] = val;
-        const invEl = document.getElementById(key);
-        if (invEl) invEl.value = val;
-        count++;
-    });
-    localStorage.setItem('ba_inv_data', JSON.stringify(inv));
-    if (count > 0) document.getElementById('stale-notice').style.display = 'flex';
-    const msg = `✅ ${count}개 반영 완료` + (skipped ? ` (${skipped}개 장비 미선택 건너뜀)` : '');
-    showToast(msg, count ? 'success' : 'warning');
 }
 
 /* ━━━ iframe 높이 자동 전달 ━━━━━━━━━━━━━━━━━ */

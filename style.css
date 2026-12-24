@@ -923,3 +923,24 @@ body {
   min-width: 200px;
 }
 .sc-intro-text a { color: var(--ba-sky-dk); }
+#scan strong{font-size:16px;color:var(--ba-navy)}
+#scan [hidden]{display:none!important}
+#scan .ba-btn{flex:0 0 auto}
+.scanTools{margin:16px 0 8px;font-size:13px;font-weight:700}
+#scanClose{margin-left:auto}
+#stage{position:relative;margin-top:12px;overflow:hidden;border-radius:10px}
+#stage video,#stage canvas{width:100%;display:block}
+#scanStatus{color:var(--ba-sky-dk);padding:10px 0;font-size:13px;font-weight:700}
+#sc-result table{table-layout:fixed}
+#sc-result th:first-child{width:72px}
+#sc-result th:last-child{width:102px}
+#sc-result img{object-fit:contain!important}
+
+.scan-match{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:700;cursor:pointer;overflow-wrap:anywhere}
+.scan-match input{width:17px;height:17px;flex:none;accent-color:var(--ba-sky-dk)}
+@media(max-width:480px){#scan{padding:12px}#sc-result th:first-child{width:60px}#sc-result th:last-child{width:80px}#sc-result [data-sc-qty]{max-width:100%}.scan-match{font-size:12px}}
+
+#scanStart.recording{background:#c33349;color:white}
+#scan #scanCount{color:#b42339;font-size:14px}
+#scan label:has(#gameFile:disabled),#demo:disabled{opacity:.45;cursor:default}
+
