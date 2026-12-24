@@ -942,5 +942,5 @@ body {
 
 #scanStart.recording{background:#c33349;color:white}
 #scan #scanCount{color:#b42339;font-size:14px}
-#scan label:has(#gameFile:disabled),#demo:disabled{opacity:.45;cursor:default}
+#scan label:has(#gameFile:disabled){opacity:.45;cursor:default}
 

@@ -1,18 +1,15 @@
 const sc = id => document.getElementById(id);
 const feed=sc('feed'), still=sc('still');
-let session=0,reader,busy=false,sample=false;
+let session=0;
 const reportScan = text => sc('scanStatus').textContent=text;
-// 숫자 연습 전용 배치.
-const layout={left:.2,top:.2,width:.6,height:.6,cols:5,rows:3};
 function endShare(){
     feed.srcObject?.getTracks().forEach(t=>{t.onended=null;t.stop()});
     feed.srcObject=null;
 }
 function stopScan(){
-    session++;busy=false;
+    session++;
     detachLive();
-    reader?.then(w=>w.terminate()).catch(()=>{});
-    reader=null;still.width=0;
+    still.width=0;
     sc('scanPanel').hidden=still.hidden=true;
     sc('sc-result').replaceChildren();
     reportScan('');
@@ -23,7 +20,7 @@ let live=null;
 function liveControls(on){
     sc('scanStart').textContent=on?'스캔 종료':'스캔 시작';
     sc('scanStart').classList.toggle('recording',on);
-    sc('gameFile').disabled=sc('demo').disabled=on;
+    sc('gameFile').disabled=on;
     sc('scanClose').hidden=on;
     sc('scanCount').hidden=!on;
 }
@@ -116,7 +113,7 @@ function sampleLive(state){
     reportScan(state.pages+'프레임 인식 · 이번 화면 '+items.length+'개 · 멈추지 않고 천천히 내리세요. 종료 후 확인한 수량만 저장합니다.');
 }
 async function startLive(){
-    stopScan();sample=false;
+    stopScan();
     const id=session;
     if(!navigator.mediaDevices?.getDisplayMedia)return showToast('PC에서 HTTPS 또는 localhost로 접속하세요.','warning');
     try{
@@ -149,76 +146,8 @@ async function startLive(){
     }catch(e){if(id===session){stopScan();showToast('화면 공유가 취소되었거나 장비 아이콘을 읽지 못했습니다.','warning')}}
 }
 sc('scanStart').onclick=()=>live?finishLive():startLive();
-function captureList(source,width,height){
-    const {left,top,width:rw,height:rh}=layout;
-    still.width=Math.round(width*rw);still.height=Math.round(height*rh);
-    still.getContext('2d').drawImage(source,Math.round(width*left),Math.round(height*top),still.width,still.height,0,0,still.width,still.height);
-    endShare();
-    sc('scanPanel').hidden=still.hidden=false;
-    readList();
-}
-sc('demo').onclick=()=>{
-    stopScan();sample=true;
-    const screen=document.createElement('canvas');
-    screen.width=1600;screen.height=900;
-    const ctx=screen.getContext('2d');
-    for(let i=0;i<15;i++){
-        const x=320+i%5*192,y=180+Math.floor(i/5)*180;
-        ctx.fillStyle='#183250';ctx.fillRect(x,y,192,180);
-        ctx.fillStyle='#d4eeff';ctx.fillRect(x+4,y+4,184,96);
-        ctx.fillStyle='#21649c';ctx.textAlign='center';ctx.font='bold 22px Arial';
-        ctx.fillText('SAMPLE '+(i+1),x+96,y+62);
-        ctx.font='bold 44px Arial';ctx.fillStyle='white';ctx.fillText(String(125+i),x+96,y+155);
-    }
-    captureList(screen,1600,900);
-};
-async function readList(){
-    const {cols,rows}=layout;
-    const w=still.width,h=still.height;
-    const id=session,items=[];
-    busy=true;sc('sc-result').replaceChildren();
-    try{
-        reportScan('숫자 인식 준비 중…');
-        const root=new URL('ocr/',location.href).href;
-        reader??=Tesseract.createWorker('eng',1,{workerPath:root+'worker.min.js',corePath:root+'tesseract-core-lstm.wasm.js',langPath:root});
-        const worker=await reader;
-        if(id!==session)return;
-        await worker.setParameters({tessedit_char_whitelist:'0123456789',tessedit_pageseg_mode:'7'});
-        for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
-            if(id!==session)return;
-            reportScan('인식 중 '+(items.length+1)+' / '+(cols*rows));
-            const cw=w/cols,ch=h/rows,tx=c*cw,ty=r*ch;
-            const tile=document.createElement('canvas');
-            tile.width=Math.round(cw);tile.height=Math.round(ch);
-            tile.getContext('2d').drawImage(still,tx,ty,cw,ch,0,0,cw,ch);
-            const crop=document.createElement('canvas'),height=ch*.4;
-            const scale=Math.min(100/height,1500/cw);
-            crop.width=Math.round(cw*scale);crop.height=Math.round(height*scale);
-            const ctx=crop.getContext('2d');
-            ctx.drawImage(tile,0,ch-height,cw,height,0,0,crop.width,crop.height);
-            const pixels=ctx.getImageData(0,0,crop.width,crop.height),d=pixels.data;
-            let sum=0;
-            for(let i=0;i<d.length;i+=4)sum+=d[i+1];
-            const dark=sum/(d.length/4)<140;
-            for(let i=0;i<d.length;i+=4){
-                const gray=(d[i]+2*d[i+1]+d[i+2])/4;
-                d[i]=d[i+1]=d[i+2]=(dark?gray>165:gray<125)?0:255;
-            }
-            ctx.putImageData(pixels,0,0);
-            const {data}=await worker.recognize(crop);
-            const digits=data.text.trim();
-            items.push({thumb:tile.toDataURL(),key:'',qty:/^\d{1,7}$/.test(digits)?digits:''});
-        }
-        if(id!==session)return;
-        scRenderResults(items);
-        if(sample)sc('sc-result').querySelector('button').remove();
-        reportScan(sample?'샘플 결과 · 저장하지 않습니다.':'수량을 확인하고 장비를 지정하세요. 선택한 장비의 보유량을 교체합니다.');
-    }catch(err){
-        if(id===session){reader?.then(w=>w.terminate()).catch(()=>{});reader=null;reportScan('인식 실패 · 연결과 실행 주소를 확인하고 스캔을 다시 시작하세요.')}
-    }finally{if(id===session){busy=false}}
-};
 function scApply(){
-    if(sample||busy||live)return;
+    if(live)return;
     const changes=new Map();
     for(const select of document.querySelectorAll('#sc-result [data-sc-idx]:checked')){
         if(!select.value)continue;
@@ -330,7 +259,7 @@ function displayMatches(matches,slots){
 sc('gameFile').onchange=async e=>{
     const files=Array.from(e.target.files);
     if(!files.length)return;
-    e.target.value='';stopScan();sample=false;
+    e.target.value='';stopScan();
     const id=session,all=[];
     let slots=0,failed=0;
     for(const file of files){

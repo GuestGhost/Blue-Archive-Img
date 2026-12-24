@@ -685,9 +685,9 @@ function scRenderResults(items) {
           <img src="${item.thumb}" style="width:50px;height:50px;object-fit:cover;border-radius:7px;border:1.5px solid var(--ba-border);display:block">
         </td>
         <td style="padding:6px 8px">
-          ${item.key ? `<label class="scan-match">
+          <label class="scan-match">
             <input type="checkbox" data-sc-idx="${idx}" value="${item.key}" ${item.qty && !item.estimated && !item.review && !item.duplicate ? 'checked' : ''}>
-            <span data-scan-name></span></label>` : '숫자 연습'}
+            <span data-scan-name></span></label>
         </td>
         <td style="padding:6px 8px;width:90px">
           <input type="number" min="0" value="${item.qty}" data-sc-qty="${idx}"
