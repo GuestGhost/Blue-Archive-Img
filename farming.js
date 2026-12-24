@@ -63,6 +63,36 @@ const FARMING_DATA = [
         "mission": "8-1H",
         "expected": 0.3,
         "label": "1개(30%)"
+      },
+      {
+        "mission": "10-1",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "10-2",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "10-3",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "10-5",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "10-1H",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "11-1H",
+        "expected": 0.15,
+        "label": "1개(15%)"
       }
     ]
   },
@@ -120,6 +150,31 @@ const FARMING_DATA = [
         "mission": "8-2H",
         "expected": 0.3,
         "label": "1개(30%)"
+      },
+      {
+        "mission": "10-1",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "10-2",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "10-3",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "10-2H",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "11-2H",
+        "expected": 0.15,
+        "label": "1개(15%)"
       }
     ]
   },
@@ -177,6 +232,31 @@ const FARMING_DATA = [
         "mission": "8-3H",
         "expected": 0.3,
         "label": "1개(30%)"
+      },
+      {
+        "mission": "10-1",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "10-3",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "10-4",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "10-3H",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "11-3H",
+        "expected": 0.15,
+        "label": "1개(15%)"
       }
     ]
   },
@@ -234,6 +314,31 @@ const FARMING_DATA = [
         "mission": "8-1H",
         "expected": 0.4,
         "label": "1개(40%)"
+      },
+      {
+        "mission": "10-2",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "10-4",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "10-5",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "10-1H",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "11-1H",
+        "expected": 0.2,
+        "label": "1개(20%)"
       }
     ]
   },
@@ -301,6 +406,36 @@ const FARMING_DATA = [
         "mission": "8-3H",
         "expected": 0.4,
         "label": "1개(40%)"
+      },
+      {
+        "mission": "10-4",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "10-3H",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "11-1",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "11-2",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "11-3",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "11-3H",
+        "expected": 0.2,
+        "label": "1개(20%)"
       }
     ]
   },
@@ -358,6 +493,31 @@ const FARMING_DATA = [
         "mission": "8-2H",
         "expected": 0.4,
         "label": "1개(40%)"
+      },
+      {
+        "mission": "10-5",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "10-2H",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "11-1",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "11-5",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "11-2H",
+        "expected": 0.2,
+        "label": "1개(20%)"
       }
     ]
   },
@@ -415,6 +575,31 @@ const FARMING_DATA = [
         "mission": "8-1H",
         "expected": 0.3,
         "label": "1개(30%)"
+      },
+      {
+        "mission": "10-1H",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "11-3",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "11-4",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "11-5",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "11-1H",
+        "expected": 0.15,
+        "label": "1개(15%)"
       }
     ]
   },
@@ -482,6 +667,36 @@ const FARMING_DATA = [
         "mission": "8-2H",
         "expected": 0.3,
         "label": "1개(30%)"
+      },
+      {
+        "mission": "10-2H",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "11-1",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "11-2",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "11-3",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "11-4",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "11-2H",
+        "expected": 0.15,
+        "label": "1개(15%)"
       }
     ]
   },
@@ -539,6 +754,31 @@ const FARMING_DATA = [
         "mission": "8-3H",
         "expected": 0.3,
         "label": "1개(30%)"
+      },
+      {
+        "mission": "10-3H",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "11-2",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "11-4",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "11-5",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "11-3H",
+        "expected": 0.15,
+        "label": "1개(15%)"
       }
     ]
   },
@@ -576,6 +816,66 @@ const FARMING_DATA = [
         "mission": "5-1H",
         "expected": 1.8,
         "label": "1개 확정 + 1개(80%)"
+      },
+      {
+        "mission": "10-1",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "10-2",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "10-3",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "10-5",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "10-1H",
+        "expected": 0.4,
+        "label": "1개(40%)"
+      },
+      {
+        "mission": "11-1H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "13-1",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "13-2",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "13-3",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "13-5",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "13-1H",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "13-3H",
+        "expected": 0.15,
+        "label": "1개(15%)"
       }
     ]
   },
@@ -613,6 +913,66 @@ const FARMING_DATA = [
         "mission": "8-1H",
         "expected": 1.68,
         "label": "1개 확정 + 1개(68%)"
+      },
+      {
+        "mission": "13-1",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "13-2",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "13-3",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "13-5",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "13-1H",
+        "expected": 0.4,
+        "label": "1개(40%)"
+      },
+      {
+        "mission": "13-3H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "16-1",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "16-2",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "16-3",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "16-5",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "16-1H",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "16-3H",
+        "expected": 0.15,
+        "label": "1개(15%)"
       }
     ]
   },
@@ -650,6 +1010,66 @@ const FARMING_DATA = [
         "mission": "11-1H",
         "expected": 1.38,
         "label": "1개 확정 + 1개(38%)"
+      },
+      {
+        "mission": "16-1",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "16-2",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "16-3",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "16-5",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "16-1H",
+        "expected": 0.4,
+        "label": "1개(40%)"
+      },
+      {
+        "mission": "16-3H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "19-1",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "19-2",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "19-3",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "19-5",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "19-1H",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "19-3H",
+        "expected": 0.15,
+        "label": "1개(15%)"
       }
     ]
   },
@@ -687,6 +1107,66 @@ const FARMING_DATA = [
         "mission": "13-3H",
         "expected": 1.08,
         "label": "1개 확정 + 1개(8%)"
+      },
+      {
+        "mission": "19-1",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "19-2",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "19-3",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "19-5",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "19-1H",
+        "expected": 0.4,
+        "label": "1개(40%)"
+      },
+      {
+        "mission": "19-3H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "22-1",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "22-2",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "22-3",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "22-5",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "22-1H",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "22-3H",
+        "expected": 0.15,
+        "label": "1개(15%)"
       }
     ]
   },
@@ -724,6 +1204,66 @@ const FARMING_DATA = [
         "mission": "16-3H",
         "expected": 0.6,
         "label": "1개(60%)"
+      },
+      {
+        "mission": "22-1",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "22-2",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "22-3",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "22-5",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "22-1H",
+        "expected": 0.4,
+        "label": "1개(40%)"
+      },
+      {
+        "mission": "22-3H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "25-1",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "25-2",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "25-3",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "25-5",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "25-1H",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "25-3H",
+        "expected": 0.15,
+        "label": "1개(15%)"
       }
     ]
   },
@@ -761,6 +1301,66 @@ const FARMING_DATA = [
         "mission": "19-3H",
         "expected": 0.516,
         "label": "1개(51.6%)"
+      },
+      {
+        "mission": "25-1",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "25-2",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "25-3",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "25-5",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "25-1H",
+        "expected": 0.4,
+        "label": "1개(40%)"
+      },
+      {
+        "mission": "25-3H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "28-1",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "28-2",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "28-3",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "28-5",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "28-1H",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "28-3H",
+        "expected": 0.15,
+        "label": "1개(15%)"
       }
     ]
   },
@@ -798,6 +1398,36 @@ const FARMING_DATA = [
         "mission": "22-3H",
         "expected": 0.516,
         "label": "1개(51.6%)"
+      },
+      {
+        "mission": "28-1",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "28-2",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "28-3",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "28-5",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "28-1H",
+        "expected": 0.4,
+        "label": "1개(40%)"
+      },
+      {
+        "mission": "28-3H",
+        "expected": 0.3,
+        "label": "1개(30%)"
       }
     ]
   },
@@ -904,6 +1534,56 @@ const FARMING_DATA = [
         "mission": "5-2H",
         "expected": 1.8,
         "label": "1개 확정 + 1개(80%)"
+      },
+      {
+        "mission": "10-1",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "10-2",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "10-3",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "10-2H",
+        "expected": 0.4,
+        "label": "1개(40%)"
+      },
+      {
+        "mission": "11-2H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "13-1",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "13-2",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "13-5",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "13-1H",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "13-2H",
+        "expected": 0.2,
+        "label": "1개(20%)"
       }
     ]
   },
@@ -936,6 +1616,56 @@ const FARMING_DATA = [
         "mission": "8-2H",
         "expected": 1.68,
         "label": "1개 확정 + 1개(68%)"
+      },
+      {
+        "mission": "13-1",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "13-2",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "13-5",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "13-1H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "13-2H",
+        "expected": 0.4,
+        "label": "1개(40%)"
+      },
+      {
+        "mission": "16-1",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "16-2",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "16-5",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "16-1H",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "16-2H",
+        "expected": 0.2,
+        "label": "1개(20%)"
       }
     ]
   },
@@ -968,6 +1698,56 @@ const FARMING_DATA = [
         "mission": "11-2H",
         "expected": 1.38,
         "label": "1개 확정 + 1개(38%)"
+      },
+      {
+        "mission": "16-1",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "16-2",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "16-5",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "16-1H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "16-2H",
+        "expected": 0.4,
+        "label": "1개(40%)"
+      },
+      {
+        "mission": "19-1",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "19-2",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "19-5",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "19-1H",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "19-2H",
+        "expected": 0.2,
+        "label": "1개(20%)"
       }
     ]
   },
@@ -1000,6 +1780,56 @@ const FARMING_DATA = [
         "mission": "13-2H",
         "expected": 1.44,
         "label": "1개 확정 + 1개(44%)"
+      },
+      {
+        "mission": "19-1",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "19-2",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "19-5",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "19-1H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "19-2H",
+        "expected": 0.4,
+        "label": "1개(40%)"
+      },
+      {
+        "mission": "22-1",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "22-2",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "22-5",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "22-1H",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "22-2H",
+        "expected": 0.2,
+        "label": "1개(20%)"
       }
     ]
   },
@@ -1032,6 +1862,61 @@ const FARMING_DATA = [
         "mission": "16-2H",
         "expected": 0.8,
         "label": "1개(80%)"
+      },
+      {
+        "mission": "22-1",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "22-2",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "22-5",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "22-1H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "22-2H",
+        "expected": 0.4,
+        "label": "1개(40%)"
+      },
+      {
+        "mission": "25-1",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "25-2",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "25-5",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "25-1H",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "25-2H",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "26-4",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
       }
     ]
   },
@@ -1064,6 +1949,66 @@ const FARMING_DATA = [
         "mission": "19-2H",
         "expected": 0.688,
         "label": "1개(68.8%)"
+      },
+      {
+        "mission": "25-1",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "25-2",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "25-5",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "25-1H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "25-2H",
+        "expected": 0.4,
+        "label": "1개(40%)"
+      },
+      {
+        "mission": "26-4",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "28-1",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "28-2",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "28-5",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "28-1H",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "28-2H",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "29-4",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
       }
     ]
   },
@@ -1096,6 +2041,36 @@ const FARMING_DATA = [
         "mission": "22-2H",
         "expected": 0.688,
         "label": "1개(68.8%)"
+      },
+      {
+        "mission": "28-1",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "28-2",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "28-5",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "28-1H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "28-2H",
+        "expected": 0.4,
+        "label": "1개(40%)"
+      },
+      {
+        "mission": "29-4",
+        "expected": 0.15,
+        "label": "1개(15%)"
       }
     ]
   },
@@ -1202,6 +2177,56 @@ const FARMING_DATA = [
         "mission": "5-3H",
         "expected": 1.8,
         "label": "1개 확정 + 1개(80%)"
+      },
+      {
+        "mission": "10-1",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "10-3",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "10-4",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "10-3H",
+        "expected": 0.4,
+        "label": "1개(40%)"
+      },
+      {
+        "mission": "11-3H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "13-1",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "13-3",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "13-4",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "13-2H",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "13-3H",
+        "expected": 0.2,
+        "label": "1개(20%)"
       }
     ]
   },
@@ -1234,6 +2259,56 @@ const FARMING_DATA = [
         "mission": "8-3H",
         "expected": 1.68,
         "label": "1개 확정 + 1개(68%)"
+      },
+      {
+        "mission": "13-1",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "13-3",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "13-4",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "13-2H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "13-3H",
+        "expected": 0.4,
+        "label": "1개(40%)"
+      },
+      {
+        "mission": "16-1",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "16-3",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "16-4",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "16-2H",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "16-3H",
+        "expected": 0.2,
+        "label": "1개(20%)"
       }
     ]
   },
@@ -1266,6 +2341,56 @@ const FARMING_DATA = [
         "mission": "11-3H",
         "expected": 1.38,
         "label": "1개 확정 + 1개(38%)"
+      },
+      {
+        "mission": "16-1",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "16-3",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "16-4",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "16-2H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "16-3H",
+        "expected": 0.4,
+        "label": "1개(40%)"
+      },
+      {
+        "mission": "19-1",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "19-3",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "19-4",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "19-2H",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "19-3H",
+        "expected": 0.2,
+        "label": "1개(20%)"
       }
     ]
   },
@@ -1298,6 +2423,56 @@ const FARMING_DATA = [
         "mission": "13-3H",
         "expected": 1.44,
         "label": "1개 확정 + 1개(44%)"
+      },
+      {
+        "mission": "19-1",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "19-3",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "19-4",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "19-2H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "19-3H",
+        "expected": 0.4,
+        "label": "1개(40%)"
+      },
+      {
+        "mission": "22-1",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "22-3",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "22-4",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "22-2H",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "22-3H",
+        "expected": 0.2,
+        "label": "1개(20%)"
       }
     ]
   },
@@ -1330,6 +2505,56 @@ const FARMING_DATA = [
         "mission": "16-3H",
         "expected": 0.8,
         "label": "1개(80%)"
+      },
+      {
+        "mission": "22-1",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "22-3",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "22-4",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "22-2H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "22-3H",
+        "expected": 0.4,
+        "label": "1개(40%)"
+      },
+      {
+        "mission": "25-1",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "25-3",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "25-2H",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "25-3H",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "26-2",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
       }
     ]
   },
@@ -1362,6 +2587,56 @@ const FARMING_DATA = [
         "mission": "19-3H",
         "expected": 0.688,
         "label": "1개(68.8%)"
+      },
+      {
+        "mission": "25-1",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "25-3",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "25-2H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "25-3H",
+        "expected": 0.4,
+        "label": "1개(40%)"
+      },
+      {
+        "mission": "26-2",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "28-1",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "28-3",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "28-2H",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "28-3H",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "29-2",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
       }
     ]
   },
@@ -1394,6 +2669,31 @@ const FARMING_DATA = [
         "mission": "22-3H",
         "expected": 0.688,
         "label": "1개(68.8%)"
+      },
+      {
+        "mission": "28-1",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "28-3",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "28-2H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "28-3H",
+        "expected": 0.4,
+        "label": "1개(40%)"
+      },
+      {
+        "mission": "29-2",
+        "expected": 0.15,
+        "label": "1개(15%)"
       }
     ]
   },
@@ -1490,6 +2790,56 @@ const FARMING_DATA = [
         "mission": "5-1H",
         "expected": 2.4,
         "label": "2개 확정 + 1개(40%)"
+      },
+      {
+        "mission": "10-2",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "10-4",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "10-5",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "10-1H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "11-1H",
+        "expected": 0.4,
+        "label": "1개(40%)"
+      },
+      {
+        "mission": "13-4",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "13-3H",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "14-3",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "14-5",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "14-3H",
+        "expected": 0.2,
+        "label": "1개(20%)"
       }
     ]
   },
@@ -1522,6 +2872,56 @@ const FARMING_DATA = [
         "mission": "8-1H",
         "expected": 2.24,
         "label": "2개 확정 + 1개(24%)"
+      },
+      {
+        "mission": "13-4",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "13-3H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "14-3",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "14-5",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "14-3H",
+        "expected": 0.4,
+        "label": "1개(40%)"
+      },
+      {
+        "mission": "16-4",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "16-3H",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "17-3",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "17-5",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "17-3H",
+        "expected": 0.2,
+        "label": "1개(20%)"
       }
     ]
   },
@@ -1554,6 +2954,56 @@ const FARMING_DATA = [
         "mission": "11-1H",
         "expected": 1.84,
         "label": "1개 확정 + 1개(84%)"
+      },
+      {
+        "mission": "16-4",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "16-3H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "17-3",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "17-5",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "17-3H",
+        "expected": 0.4,
+        "label": "1개(40%)"
+      },
+      {
+        "mission": "19-4",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "19-3H",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "20-3",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "20-5",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "20-3H",
+        "expected": 0.2,
+        "label": "1개(20%)"
       }
     ]
   },
@@ -1586,6 +3036,56 @@ const FARMING_DATA = [
         "mission": "14-3H",
         "expected": 1.44,
         "label": "1개 확정 + 1개(44%)"
+      },
+      {
+        "mission": "19-4",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "19-3H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "20-3",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "20-5",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "20-3H",
+        "expected": 0.4,
+        "label": "1개(40%)"
+      },
+      {
+        "mission": "22-4",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "22-3H",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "23-3",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "23-5",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "23-3H",
+        "expected": 0.2,
+        "label": "1개(20%)"
       }
     ]
   },
@@ -1618,6 +3118,56 @@ const FARMING_DATA = [
         "mission": "17-3H",
         "expected": 0.8,
         "label": "1개(80%)"
+      },
+      {
+        "mission": "22-4",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "22-3H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "23-3",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "23-5",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "23-3H",
+        "expected": 0.4,
+        "label": "1개(40%)"
+      },
+      {
+        "mission": "25-4",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "25-3H",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "26-3",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "26-5",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "26-3H",
+        "expected": 0.2,
+        "label": "1개(20%)"
       }
     ]
   },
@@ -1650,6 +3200,56 @@ const FARMING_DATA = [
         "mission": "20-3H",
         "expected": 0.688,
         "label": "1개(68.8%)"
+      },
+      {
+        "mission": "25-4",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "25-3H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "26-3",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "26-5",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "26-3H",
+        "expected": 0.4,
+        "label": "1개(40%)"
+      },
+      {
+        "mission": "28-4",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "28-3H",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "29-3",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "29-5",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "29-3H",
+        "expected": 0.2,
+        "label": "1개(20%)"
       }
     ]
   },
@@ -1682,6 +3282,31 @@ const FARMING_DATA = [
         "mission": "23-3H",
         "expected": 0.688,
         "label": "1개(68.8%)"
+      },
+      {
+        "mission": "28-4",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "28-3H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "29-3",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "29-5",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "29-3H",
+        "expected": 0.4,
+        "label": "1개(40%)"
       }
     ]
   },
@@ -1778,6 +3403,56 @@ const FARMING_DATA = [
         "mission": "5-2H",
         "expected": 2.4,
         "label": "2개 확정 + 1개(40%)"
+      },
+      {
+        "mission": "10-5",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "10-2H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "11-1",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "11-5",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "11-2H",
+        "expected": 0.4,
+        "label": "1개(40%)"
+      },
+      {
+        "mission": "13-2",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "13-5",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "13-2H",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "14-4",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "14-1H",
+        "expected": 0.2,
+        "label": "1개(20%)"
       }
     ]
   },
@@ -1810,6 +3485,56 @@ const FARMING_DATA = [
         "mission": "8-2H",
         "expected": 2.24,
         "label": "2개 확정 + 1개(24%)"
+      },
+      {
+        "mission": "13-2",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "13-5",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "13-2H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "14-4",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "14-1H",
+        "expected": 0.4,
+        "label": "1개(40%)"
+      },
+      {
+        "mission": "16-2",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "16-5",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "16-2H",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "17-4",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "17-1H",
+        "expected": 0.2,
+        "label": "1개(20%)"
       }
     ]
   },
@@ -1842,6 +3567,56 @@ const FARMING_DATA = [
         "mission": "11-2H",
         "expected": 1.84,
         "label": "1개 확정 + 1개(84%)"
+      },
+      {
+        "mission": "16-2",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "16-5",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "16-2H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "17-4",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "17-1H",
+        "expected": 0.4,
+        "label": "1개(40%)"
+      },
+      {
+        "mission": "19-2",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "19-5",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "19-2H",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "20-4",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "20-1H",
+        "expected": 0.2,
+        "label": "1개(20%)"
       }
     ]
   },
@@ -1874,6 +3649,56 @@ const FARMING_DATA = [
         "mission": "14-1H",
         "expected": 1.44,
         "label": "1개 확정 + 1개(44%)"
+      },
+      {
+        "mission": "19-2",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "19-5",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "19-2H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "20-4",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "20-1H",
+        "expected": 0.4,
+        "label": "1개(40%)"
+      },
+      {
+        "mission": "22-2",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "22-5",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "22-2H",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "23-4",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "23-1H",
+        "expected": 0.2,
+        "label": "1개(20%)"
       }
     ]
   },
@@ -1906,6 +3731,61 @@ const FARMING_DATA = [
         "mission": "17-1H",
         "expected": 0.8,
         "label": "1개(80%)"
+      },
+      {
+        "mission": "22-2",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "22-5",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "22-2H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "23-4",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "23-1H",
+        "expected": 0.4,
+        "label": "1개(40%)"
+      },
+      {
+        "mission": "25-2",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "25-4",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "25-5",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "25-2H",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "26-4",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "26-1H",
+        "expected": 0.2,
+        "label": "1개(20%)"
       }
     ]
   },
@@ -1938,6 +3818,66 @@ const FARMING_DATA = [
         "mission": "20-1H",
         "expected": 0.688,
         "label": "1개(68.8%)"
+      },
+      {
+        "mission": "25-2",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "25-4",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "25-5",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "25-2H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "26-4",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "26-1H",
+        "expected": 0.4,
+        "label": "1개(40%)"
+      },
+      {
+        "mission": "28-2",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "28-4",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "28-5",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "28-2H",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "29-4",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "29-1H",
+        "expected": 0.2,
+        "label": "1개(20%)"
       }
     ]
   },
@@ -1970,6 +3910,36 @@ const FARMING_DATA = [
         "mission": "23-1H",
         "expected": 0.688,
         "label": "1개(68.8%)"
+      },
+      {
+        "mission": "28-2",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "28-4",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "28-5",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "28-2H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "29-4",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "29-1H",
+        "expected": 0.4,
+        "label": "1개(40%)"
       }
     ]
   },
@@ -2081,6 +4051,66 @@ const FARMING_DATA = [
         "mission": "5-3H",
         "expected": 2.4,
         "label": "2개 확정 + 1개(40%)"
+      },
+      {
+        "mission": "10-4",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "10-3H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "11-1",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "11-2",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "11-3",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "11-3H",
+        "expected": 0.4,
+        "label": "1개(40%)"
+      },
+      {
+        "mission": "13-3",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "13-4",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "13-1H",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "14-2",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "14-5",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "14-2H",
+        "expected": 0.2,
+        "label": "1개(20%)"
       }
     ]
   },
@@ -2118,6 +4148,66 @@ const FARMING_DATA = [
         "mission": "8-3H",
         "expected": 2.24,
         "label": "2개 확정 + 1개(24%)"
+      },
+      {
+        "mission": "13-3",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "13-4",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "13-1H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "14-2",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "14-5",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "14-2H",
+        "expected": 0.4,
+        "label": "1개(40%)"
+      },
+      {
+        "mission": "16-3",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "16-4",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "16-1H",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "17-2",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "17-5",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "17-2H",
+        "expected": 0.2,
+        "label": "1개(20%)"
       }
     ]
   },
@@ -2155,6 +4245,66 @@ const FARMING_DATA = [
         "mission": "11-3H",
         "expected": 1.84,
         "label": "1개 확정 + 1개(84%)"
+      },
+      {
+        "mission": "16-3",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "16-4",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "16-1H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "17-2",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "17-5",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "17-2H",
+        "expected": 0.4,
+        "label": "1개(40%)"
+      },
+      {
+        "mission": "19-3",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "19-4",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "19-1H",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "20-2",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "20-5",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "20-2H",
+        "expected": 0.2,
+        "label": "1개(20%)"
       }
     ]
   },
@@ -2192,6 +4342,66 @@ const FARMING_DATA = [
         "mission": "14-2H",
         "expected": 1.44,
         "label": "1개 확정 + 1개(44%)"
+      },
+      {
+        "mission": "19-3",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "19-4",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "19-1H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "20-2",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "20-5",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "20-2H",
+        "expected": 0.4,
+        "label": "1개(40%)"
+      },
+      {
+        "mission": "22-3",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "22-4",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "22-1H",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "23-2",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "23-5",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "23-2H",
+        "expected": 0.2,
+        "label": "1개(20%)"
       }
     ]
   },
@@ -2229,6 +4439,66 @@ const FARMING_DATA = [
         "mission": "17-2H",
         "expected": 0.8,
         "label": "1개(80%)"
+      },
+      {
+        "mission": "22-3",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "22-4",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "22-1H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "23-2",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "23-5",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "23-2H",
+        "expected": 0.4,
+        "label": "1개(40%)"
+      },
+      {
+        "mission": "25-3",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "25-4",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "25-1H",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "26-2",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "26-5",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "26-2H",
+        "expected": 0.2,
+        "label": "1개(20%)"
       }
     ]
   },
@@ -2266,6 +4536,66 @@ const FARMING_DATA = [
         "mission": "20-2H",
         "expected": 0.688,
         "label": "1개(68.8%)"
+      },
+      {
+        "mission": "25-3",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "25-4",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "25-1H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "26-2",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "26-5",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "26-2H",
+        "expected": 0.4,
+        "label": "1개(40%)"
+      },
+      {
+        "mission": "28-3",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "28-4",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "28-1H",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "29-2",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "29-5",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "29-2H",
+        "expected": 0.2,
+        "label": "1개(20%)"
       }
     ]
   },
@@ -2303,6 +4633,36 @@ const FARMING_DATA = [
         "mission": "23-2H",
         "expected": 0.688,
         "label": "1개(68.8%)"
+      },
+      {
+        "mission": "28-3",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "28-4",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "28-1H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "29-2",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "29-5",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "29-2H",
+        "expected": 0.4,
+        "label": "1개(40%)"
       }
     ]
   },
@@ -2409,6 +4769,56 @@ const FARMING_DATA = [
         "mission": "5-1H",
         "expected": 1.8,
         "label": "1개 확정 + 1개(80%)"
+      },
+      {
+        "mission": "10-1H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "11-3",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "11-4",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "11-5",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "11-1H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "14-1",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "14-2",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "14-4",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "14-1H",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "14-2H",
+        "expected": 0.15,
+        "label": "1개(15%)"
       }
     ]
   },
@@ -2441,6 +4851,56 @@ const FARMING_DATA = [
         "mission": "8-1H",
         "expected": 1.68,
         "label": "1개 확정 + 1개(68%)"
+      },
+      {
+        "mission": "14-1",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "14-2",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "14-4",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "14-1H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "14-2H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "17-1",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "17-2",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "17-4",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "17-1H",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "17-2H",
+        "expected": 0.15,
+        "label": "1개(15%)"
       }
     ]
   },
@@ -2473,6 +4933,56 @@ const FARMING_DATA = [
         "mission": "11-1H",
         "expected": 1.38,
         "label": "1개 확정 + 1개(38%)"
+      },
+      {
+        "mission": "17-1",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "17-2",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "17-4",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "17-1H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "17-2H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "20-1",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "20-2",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "20-4",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "20-1H",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "20-2H",
+        "expected": 0.15,
+        "label": "1개(15%)"
       }
     ]
   },
@@ -2505,6 +5015,56 @@ const FARMING_DATA = [
         "mission": "14-2H",
         "expected": 1.08,
         "label": "1개 확정 + 1개(8%)"
+      },
+      {
+        "mission": "20-1",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "20-2",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "20-4",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "20-1H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "20-2H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "23-1",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "23-2",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "23-4",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "23-1H",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "23-2H",
+        "expected": 0.15,
+        "label": "1개(15%)"
       }
     ]
   },
@@ -2537,6 +5097,51 @@ const FARMING_DATA = [
         "mission": "17-2H",
         "expected": 0.6,
         "label": "1개(60%)"
+      },
+      {
+        "mission": "23-1",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "23-2",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "23-4",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "23-1H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "23-2H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "26-1",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "26-3",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "26-1H",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "26-2H",
+        "expected": 0.15,
+        "label": "1개(15%)"
       }
     ]
   },
@@ -2569,6 +5174,46 @@ const FARMING_DATA = [
         "mission": "20-2H",
         "expected": 0.516,
         "label": "1개(51.6%)"
+      },
+      {
+        "mission": "26-1",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "26-3",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "26-1H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "26-2H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "29-1",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "29-3",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "29-1H",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "29-2H",
+        "expected": 0.15,
+        "label": "1개(15%)"
       }
     ]
   },
@@ -2601,6 +5246,26 @@ const FARMING_DATA = [
         "mission": "23-2H",
         "expected": 0.516,
         "label": "1개(51.6%)"
+      },
+      {
+        "mission": "29-1",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "29-3",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "29-1H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "29-2H",
+        "expected": 0.3,
+        "label": "1개(30%)"
       }
     ]
   },
@@ -2692,6 +5357,66 @@ const FARMING_DATA = [
         "mission": "5-2H",
         "expected": 1.8,
         "label": "1개 확정 + 1개(80%)"
+      },
+      {
+        "mission": "10-2H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "11-1",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "11-2",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "11-3",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "11-4",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "11-2H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "14-1",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "14-2",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "14-3",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "14-4",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "14-1H",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "14-3H",
+        "expected": 0.15,
+        "label": "1개(15%)"
       }
     ]
   },
@@ -2729,6 +5454,66 @@ const FARMING_DATA = [
         "mission": "8-2H",
         "expected": 1.68,
         "label": "1개 확정 + 1개(68%)"
+      },
+      {
+        "mission": "14-1",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "14-2",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "14-3",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "14-4",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "14-1H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "14-3H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "17-1",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "17-2",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "17-3",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "17-4",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "17-1H",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "17-3H",
+        "expected": 0.15,
+        "label": "1개(15%)"
       }
     ]
   },
@@ -2766,6 +5551,66 @@ const FARMING_DATA = [
         "mission": "11-2H",
         "expected": 1.38,
         "label": "1개 확정 + 1개(38%)"
+      },
+      {
+        "mission": "17-1",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "17-2",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "17-3",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "17-4",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "17-1H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "17-3H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "20-1",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "20-2",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "20-3",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "20-4",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "20-1H",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "20-3H",
+        "expected": 0.15,
+        "label": "1개(15%)"
       }
     ]
   },
@@ -2803,6 +5648,66 @@ const FARMING_DATA = [
         "mission": "14-3H",
         "expected": 1.08,
         "label": "1개 확정 + 1개(8%)"
+      },
+      {
+        "mission": "20-1",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "20-2",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "20-3",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "20-4",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "20-1H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "20-3H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "23-1",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "23-2",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "23-3",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "23-4",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "23-1H",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "23-3H",
+        "expected": 0.15,
+        "label": "1개(15%)"
       }
     ]
   },
@@ -2840,6 +5745,66 @@ const FARMING_DATA = [
         "mission": "17-3H",
         "expected": 0.6,
         "label": "1개(60%)"
+      },
+      {
+        "mission": "23-1",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "23-2",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "23-3",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "23-4",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "23-1H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "23-3H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "26-1",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "26-2",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "26-3",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "26-4",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "26-1H",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "26-3H",
+        "expected": 0.15,
+        "label": "1개(15%)"
       }
     ]
   },
@@ -2877,6 +5842,66 @@ const FARMING_DATA = [
         "mission": "20-3H",
         "expected": 0.516,
         "label": "1개(51.6%)"
+      },
+      {
+        "mission": "26-1",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "26-2",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "26-3",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "26-4",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "26-1H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "26-3H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "29-1",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "29-2",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "29-3",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "29-4",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "29-1H",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "29-3H",
+        "expected": 0.15,
+        "label": "1개(15%)"
       }
     ]
   },
@@ -2914,6 +5939,36 @@ const FARMING_DATA = [
         "mission": "23-3H",
         "expected": 0.516,
         "label": "1개(51.6%)"
+      },
+      {
+        "mission": "29-1",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "29-2",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "29-3",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "29-4",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "29-1H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "29-3H",
+        "expected": 0.3,
+        "label": "1개(30%)"
       }
     ]
   },
@@ -3020,6 +6075,56 @@ const FARMING_DATA = [
         "mission": "5-3H",
         "expected": 1.8,
         "label": "1개 확정 + 1개(80%)"
+      },
+      {
+        "mission": "10-3H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "11-2",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "11-4",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "11-5",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "11-3H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "14-1",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "14-3",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "14-5",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "14-2H",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "14-3H",
+        "expected": 0.15,
+        "label": "1개(15%)"
       }
     ]
   },
@@ -3052,6 +6157,56 @@ const FARMING_DATA = [
         "mission": "8-3H",
         "expected": 1.68,
         "label": "1개 확정 + 1개(68%)"
+      },
+      {
+        "mission": "14-1",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "14-3",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "14-5",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "14-2H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "14-3H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "17-1",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "17-3",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "17-5",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "17-2H",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "17-3H",
+        "expected": 0.15,
+        "label": "1개(15%)"
       }
     ]
   },
@@ -3084,6 +6239,56 @@ const FARMING_DATA = [
         "mission": "11-3H",
         "expected": 1.38,
         "label": "1개 확정 + 1개(38%)"
+      },
+      {
+        "mission": "17-1",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "17-3",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "17-5",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "17-2H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "17-3H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "20-1",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "20-3",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "20-5",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "20-2H",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "20-3H",
+        "expected": 0.15,
+        "label": "1개(15%)"
       }
     ]
   },
@@ -3116,6 +6321,56 @@ const FARMING_DATA = [
         "mission": "14-3H",
         "expected": 1.08,
         "label": "1개 확정 + 1개(8%)"
+      },
+      {
+        "mission": "20-1",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "20-3",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "20-5",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "20-2H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "20-3H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "23-1",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "23-3",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "23-5",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "23-2H",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "23-3H",
+        "expected": 0.15,
+        "label": "1개(15%)"
       }
     ]
   },
@@ -3148,6 +6403,51 @@ const FARMING_DATA = [
         "mission": "17-3H",
         "expected": 0.6,
         "label": "1개(60%)"
+      },
+      {
+        "mission": "23-1",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "23-3",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "23-5",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "23-2H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "23-3H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "26-1",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "26-5",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "26-2H",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "26-3H",
+        "expected": 0.15,
+        "label": "1개(15%)"
       }
     ]
   },
@@ -3180,6 +6480,46 @@ const FARMING_DATA = [
         "mission": "20-3H",
         "expected": 0.516,
         "label": "1개(51.6%)"
+      },
+      {
+        "mission": "26-1",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "26-5",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "26-2H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "26-3H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "29-1",
+        "expected": 0.075,
+        "label": "1개(7.5%)"
+      },
+      {
+        "mission": "29-5",
+        "expected": 0.1,
+        "label": "1개(10%)"
+      },
+      {
+        "mission": "29-2H",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "29-3H",
+        "expected": 0.15,
+        "label": "1개(15%)"
       }
     ]
   },
@@ -3212,6 +6552,26 @@ const FARMING_DATA = [
         "mission": "23-3H",
         "expected": 0.516,
         "label": "1개(51.6%)"
+      },
+      {
+        "mission": "29-1",
+        "expected": 0.15,
+        "label": "1개(15%)"
+      },
+      {
+        "mission": "29-5",
+        "expected": 0.2,
+        "label": "1개(20%)"
+      },
+      {
+        "mission": "29-2H",
+        "expected": 0.3,
+        "label": "1개(30%)"
+      },
+      {
+        "mission": "29-3H",
+        "expected": 0.3,
+        "label": "1개(30%)"
       }
     ]
   },
