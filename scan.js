@@ -54,7 +54,7 @@ function finishLive(reason='스캔 종료'){
         return;
     }
     displayMatches(matches,matches.length);
-    reportScan(reason+' · 장비 '+state.keys.size+'종 누적 · '+state.pages+'프레임 인식. K는 1,000배로 환산한 추정값입니다. 추정값과 1회 인식·중복 항목은 확인 후 선택하세요.');
+    reportScan(reason+' · 장비 '+state.keys.size+'종 누적 · '+state.pages+'프레임 인식. K는 1,000배로 환산한 추정값입니다. 만능과 K 환산값도 기본 선택됩니다. 중복과 1회 인식 항목을 확인하세요.');
     sc('sc-result').querySelector('button').textContent='체크한 장비 한 번에 반영';
 }
 function similarFrame(a,b){
@@ -177,9 +177,12 @@ sc('scanStart').onclick=()=>live?finishLive():startLive();
 function scApply(){
     if(live)return;
     const changes=new Map();
+    let estimates=0;
     for(const select of document.querySelectorAll('#sc-result [data-sc-idx]:checked')){
         if(!select.value)continue;
-        const qty=select.closest('tr').querySelector('[data-sc-qty]').valueAsNumber;
+        const input=select.closest('tr').querySelector('[data-sc-qty]');
+        const qty=input.valueAsNumber;
+        if(input.dataset.estimated==='true' && qty===Number(input.defaultValue))estimates++;
         if(!Number.isSafeInteger(qty)||qty<0||changes.has(select.value))return reportScan('수량이 비었거나 잘못됐습니다. 장비 중복도 확인하세요.');
         changes.set(select.value,qty);
     }
@@ -187,7 +190,8 @@ function scApply(){
     const inv=JSON.parse(localStorage.getItem('ba_inv_data')||'{}');
     const lines=Array.from(changes,([key,n])=>document.getElementById(key).closest('.item-input').title+'  '+(inv[key]??0)+' → '+n);
     const preview=lines.slice(0,6).join('\n')+(lines.length>6?'\n외 '+(lines.length-6)+'종':'');
-    if(!confirm('선택한 장비 '+changes.size+'종의 보유량을 한 번에 변경할까요?\n'+preview))return;
+    const warning=estimates?'K 환산값 '+estimates+'건이 포함되어 기존 수량의 끝자리가 달라질 수 있습니다.\n':'';
+    if(!confirm(warning+'선택한 장비 '+changes.size+'종의 보유량을 한 번에 변경할까요?\n'+preview))return;
     for(const [k,n] of changes)inv[k]=n;
     localStorage.setItem('ba_inv_data',JSON.stringify(inv));
     for(const [k,n] of changes)document.getElementById(k).value=n;
@@ -280,7 +284,7 @@ function displayMatches(matches,slots){
         }
     });
     const exact=items.filter(i=>i.qty&&!i.estimated).length;
-    reportScan('장비 '+items.length+'개 일치 · '+(matches.length-items.length)+'건 중복 통합 · '+(slots-matches.length)+'칸 제외 · 숫자 '+exact+'칸 · 축약 '+items.filter(i=>i.raw.endsWith('K')).length+'칸 · 미인식 '+items.filter(i=>!i.raw).length+'칸. K는 1,000배로 환산한 추정값입니다. 확인 후 선택하세요. 오인식된 항목은 체크를 해제하세요.');
+    reportScan('장비 '+items.length+'개 일치 · '+(matches.length-items.length)+'건 중복 통합 · '+(slots-matches.length)+'칸 제외 · 숫자 '+exact+'칸 · 축약 '+items.filter(i=>i.raw.endsWith('K')).length+'칸 · 미인식 '+items.filter(i=>!i.raw).length+'칸. K는 1,000배로 환산한 추정값입니다. 만능과 K 환산값도 기본 선택됩니다. 수량을 확인하세요.');
 }
 sc('gameFile').onchange=async e=>{
     const files=Array.from(e.target.files);

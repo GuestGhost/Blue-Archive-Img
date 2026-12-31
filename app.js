@@ -750,11 +750,11 @@ function scRenderResults(items) {
         </td>
         <td style="padding:6px 8px">
           <label class="scan-match">
-            <input type="checkbox" data-sc-idx="${idx}" value="${item.key}" ${item.qty && !item.estimated && !item.review && !item.duplicate ? 'checked' : ''}>
+            <input type="checkbox" data-sc-idx="${idx}" value="${item.key}" ${item.qty && !item.duplicate && (!item.review || item.estimated || item.key.endsWith('_T0')) ? 'checked' : ''}>
             <span data-scan-name></span></label>
         </td>
         <td style="padding:6px 8px;width:90px">
-          <input type="number" min="0" value="${item.qty}" data-sc-qty="${idx}"
+          <input type="number" min="0" value="${item.qty}" data-estimated="${!!item.estimated}" data-sc-qty="${idx}"
             style="width:82px;padding:6px 8px;border:1.5px solid var(--ba-border);border-radius:8px;font-weight:800;font-size:13px;text-align:center;font-family:'Rajdhani',sans-serif;color:var(--ba-sky-dk);outline:none">
         </td>
       </tr>`).join('');
