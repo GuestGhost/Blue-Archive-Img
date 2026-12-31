@@ -750,7 +750,7 @@ function scRenderResults(items) {
         </td>
         <td style="padding:6px 8px">
           <label class="scan-match">
-            <input type="checkbox" data-sc-idx="${idx}" value="${item.key}" ${item.qty && !item.duplicate && (!item.review || item.estimated || item.key.endsWith('_T0')) ? 'checked' : ''}>
+            <input type="checkbox" data-sc-idx="${idx}" value="${item.key}" checked>
             <span data-scan-name></span></label>
         </td>
         <td style="padding:6px 8px;width:90px">
