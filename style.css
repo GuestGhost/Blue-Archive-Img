@@ -944,3 +944,10 @@ body {
 #scan #scanCount{color:#b42339;font-size:14px}
 #scan label:has(#gameFile:disabled){opacity:.45;cursor:default}
 
+
+#rankMode { font:inherit; font-weight:700; color:inherit; background:var(--ba-paper); border:1px solid var(--ba-border); border-radius:8px; padding:6px 12px }
+#rankHelp, #conversionHelp { width:100%; line-height:1.6 }
+#conversionHelp summary { cursor:pointer; font-weight:700 }
+#conversionRates { display:grid; grid-template-columns:repeat(5,1fr); gap:4px; text-align:center }
+#conversionRates span { padding:4px; background:var(--ba-paper); border-radius:6px }
+#conversionRates b { display:block }

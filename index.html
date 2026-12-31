@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Blue Archive 파밍 효율 도우미</title>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Noto+Sans+KR:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=scan20261224b">
+<link rel="stylesheet" href="style.css?v=rank20261231">
 </head>
 <body>
 
@@ -91,10 +91,20 @@
       <span class="cap-desc">초과 시 이 값으로 인식 · 0이면 그대로</span>
     </div>
 
-    <label class="cap-wrap"><input type="checkbox" id="universal" onchange="runAnalysis()">
-      <span class="cap-label">만능 설계도만 추천</span>
-      <span class="cap-desc">기본 추천은 T1~T10 기준입니다. 만능 추천에는 티어 제외 설정이 적용되지 않습니다.</span>
-    </label>
+    <div class="cap-wrap">
+      <label class="cap-label" for="rankMode">추천 방식</label>
+      <select id="rankMode" onchange="runAnalysis()" aria-describedby="rankHelp">
+        <option value="combined" selected>통합 추천</option>
+        <option value="regular">일반 추천</option>
+        <option value="universal">만능 추천</option>
+      </select>
+      <span class="cap-desc" id="rankHelp"></span>
+      <details id="conversionHelp" class="cap-desc">
+        <summary>티어별 만능 설계도 소모량</summary>
+        <p>같은 종류의 일반 장비 또는 설계도 1개를 대체하는 데 필요한 수량입니다. 실제 보유량은 바뀌지 않습니다.</p>
+        <div id="conversionRates"></div>
+      </details>
+    </div>
     <!-- 분석 배제 티어 선택 -->
     <div class="cap-wrap" style="flex-direction:column;align-items:flex-start;gap:10px">
       <div style="display:flex;align-items:center;gap:8px;width:100%">
@@ -135,7 +145,7 @@
 </div>
 
 <script src="farming.js?v=2398037"></script>
-<script src="app.js?v=scan20261224b"></script>
+<script src="app.js?v=rank20261231"></script>
 <script src="digits.js"></script><script src="card-features.js"></script><script src="tiers.js"></script><script src="match.js"></script><script src="scan.js?v=20261224b"></script>
 </body>
 </html>

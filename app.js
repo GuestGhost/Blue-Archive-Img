@@ -337,6 +337,7 @@ function saveTierExclude() {
     const excluded = Array.from(document.querySelectorAll('#tierExcludeWrap input:checked'))
         .map(el => parseInt(el.value));
     localStorage.setItem('ba_exclude_tiers', JSON.stringify(excluded));
+    runAnalysis();
 }
 
 function getExcludedTiers() {
@@ -359,6 +360,60 @@ function applyInvCap(raw, cap) {
     return capped;
 }
 
+// 일반 1개 대체 비용. https://bluearchive.wikiru.jp/?装備TierUP
+const REPLACEMENT_COST = [0,1,2,3,5,7,10,15,20,30,50];
+const MODE_HELP = {
+    combined:'같은 종류에서 부족한 티어부터 만능 설계도로 보충해 계산합니다. 제외한 티어에는 배분하지 않습니다.',
+    regular:'제외한 티어를 뺀 T1~T10 일반 장비와 설계도만 계산합니다.',
+    universal:'만능 설계도 9종만 계산합니다. 티어 제외 설정은 적용되지 않습니다.'
+};
+
+// 같은 수량인 티어는 함께 채운다. 소수점은 추천용 기대값에만 사용한다.
+function distributeStock(items, stock, budget) {
+    const sorted = [...items].sort((a,b)=>stock[a.key]-stock[b.key]);
+    let level = stock[sorted[0].key], cost = 0;
+    for (const item of sorted) {
+        const next = stock[item.key];
+        const needed = (next-level)*cost;
+        if (needed > budget) break;
+        budget -= needed;
+        level = next;
+        cost += REPLACEMENT_COST[item.tier];
+    }
+    level += budget/cost;
+    for (const item of items) stock[item.key] = Math.max(stock[item.key], level);
+}
+
+// 보유 만능과 임무 보상 만능을 각각 한 번만 배분하고 동일 티어의 기대량을 합산한다.
+function combinedPlan(items, inventory) {
+    const stock = {...inventory}, groups = new Map();
+    const plan = items.map(item=>{
+        const key = item.category+'_T'+item.tier;
+        stock[key] ??= 0;
+        const entry = {...item,key,byMission:new Map(item.mission_drops.map(d=>[d.mission,{...d}]))};
+        if (!groups.has(item.category)) groups.set(item.category,[]);
+        groups.get(item.category).push(entry);
+        return entry;
+    });
+    for (const [category,group] of groups) {
+        const token = category+'_T0';
+        distributeStock(group,stock,stock[token]||0);
+        const universal = GLOBAL_RAW_DATA.find(i=>i.category===category && i.tier===0);
+        for (const reward of universal?.mission_drops || []) {
+            const after = {...stock};
+            distributeStock(group,after,reward.expected);
+            for (const item of group) {
+                const extra = after[item.key]-stock[item.key];
+                if (extra<=0) continue;
+                const d = item.byMission.get(reward.mission) || {mission:reward.mission,expected:0};
+                d.expected += extra;
+                item.byMission.set(d.mission,d);
+            }
+        }
+    }
+    return {stock,items:plan.map(i=>({...i,mission_drops:[...i.byMission.values()]}))};
+}
+
 function runAnalysis() {
     const rawInv   = JSON.parse(localStorage.getItem('ba_inv_data') || '{}');
     const cap      = getInvCap();
@@ -371,10 +426,17 @@ function runAnalysis() {
     area.innerHTML = `<div style="text-align:center;padding:40px;color:var(--ba-text-sub);font-weight:700">⏳ 분석 중...</div>`;
 
     requestAnimationFrame(() => {
-        const universal = document.getElementById('universal').checked;
-        const filteredData = GLOBAL_RAW_DATA.filter(item => universal
-            ? item.tier === 0 : item.tier > 0 && !excluded.includes(item.tier));
-        const allCounts  = filteredData.map(item => inv[`${item.category}_T${item.tier}`] || 0);
+        const mode = document.getElementById('rankMode').value;
+        const combined = mode === 'combined';
+        document.getElementById('rankHelp').textContent = MODE_HELP[mode];
+        document.getElementById('conversionHelp').hidden = !combined;
+        document.getElementById('conversionRates').innerHTML = REPLACEMENT_COST.slice(1)
+            .map((n,i)=>`<span><b>T${i+1}</b>${n}장</span>`).join('');
+        document.querySelectorAll('#tierExcludeWrap input').forEach(el=>el.disabled=mode==='universal');
+        const active = GLOBAL_RAW_DATA.filter(item => mode==='universal'
+            ? item.tier===0 : item.tier>0 && !excluded.includes(item.tier));
+        const {stock,items:filteredData} = combined ? combinedPlan(active,inv) : {stock:inv,items:active};
+        const allCounts = filteredData.map(item => stock[item.category+'_T'+item.tier] || 0);
         const globalAvg  = allCounts.reduce((a,b) => a+b, 0) / (allCounts.length || 1);
         const globalMin  = allCounts.length ? Math.min(...allCounts) : 0;
         const globalMax  = allCounts.length ? Math.max(...allCounts) : 0;
@@ -385,7 +447,7 @@ function runAnalysis() {
         // 1차: 전체 아이템으로 구역 구조 생성 + 드롭 목록 구성 (표시용)
         GLOBAL_RAW_DATA.forEach(item => {
             const k = `${item.category}_T${item.tier}`;
-            const count = inv[k] || 0;
+            const count = rawInv[k] || 0;
             item.mission_drops.forEach(d => {
                 const loc = d.mission;
                 const isH = loc.includes('H');
@@ -400,7 +462,7 @@ function runAnalysis() {
         // 2차: 배제 티어를 제외한 아이템만 점수 계산에 사용
         filteredData.forEach(item => {
             const k = `${item.category}_T${item.tier}`;
-            const count = inv[k] || 0;
+            const count = stock[k] || 0;
             item.mission_drops.forEach(d => {
                 const loc = d.mission;
                 const isH = loc.includes('H');
@@ -408,8 +470,8 @@ function runAnalysis() {
                 if (!areaScores[loc].scoreDrops.some(x => x.id === k)) {
                     areaScores[loc].scoreDrops.push({ id:k, name:`${item.tier ? item.tier+'T ' : ''}${item.name_ko}`, expected:d.expected, label:d.label, m: isH?mulH:mulN, tier:item.tier, category:item.category, count });
                 }
-                if (count < areaScores[loc].minCount) { areaScores[loc].minCount = count; areaScores[loc].maxTierOfMin = item.tier; areaScores[loc].topItemInfo = `${item.tier ? item.tier+'T ' : ''}${item.name_ko} (보유: ${count})`; }
-                else if (count === areaScores[loc].minCount && item.tier > areaScores[loc].maxTierOfMin) { areaScores[loc].maxTierOfMin = item.tier; areaScores[loc].topItemInfo = `${item.tier ? item.tier+'T ' : ''}${item.name_ko} (보유: ${count})`; }
+                if (count < areaScores[loc].minCount) { areaScores[loc].minCount = count; areaScores[loc].maxTierOfMin = item.tier; areaScores[loc].topItemInfo = `${item.tier ? item.tier+'T ' : ''}${item.name_ko} (${combined?'환산':'보유'} ${+count.toFixed(2)})`; }
+                else if (count === areaScores[loc].minCount && item.tier > areaScores[loc].maxTierOfMin) { areaScores[loc].maxTierOfMin = item.tier; areaScores[loc].topItemInfo = `${item.tier ? item.tier+'T ' : ''}${item.name_ko} (${combined?'환산':'보유'} ${+count.toFixed(2)})`; }
             });
         });
 
@@ -471,6 +533,7 @@ function resetHardCounts() {
 
 /* ━━━ 결과 렌더링 ━━━━━━━━━━━━━━━━━━━━━━━━━ */
 function renderResults(allSorted, globalAvg, hData, filterMode, mulN, mulH) {
+    const combined = document.getElementById('rankMode').value==='combined';
     let filtered = allSorted;
     if (filterMode === 'hard') filtered = allSorted.filter(([,i]) => i.isH);
     else if (filterMode === 'norm') filtered = allSorted.filter(([,i]) => !i.isH);
@@ -506,7 +569,7 @@ function renderResults(allSorted, globalAvg, hData, filterMode, mulN, mulH) {
                 <div class="section-title-bar" style="height:18px;"></div>
                 📍 추천 파밍 구역 TOP 10
             </div>
-            <span class="results-meta">평균 보유량 ${globalAvg.toFixed(0)}개 기준</span>
+            <span class="results-meta">${combined?'환산 평균':'평균 보유량'} ${globalAvg.toFixed(0)}개 기준</span>
         </div>
         <div class="filter-bar">
             <span class="filter-label">필터</span>
@@ -528,7 +591,8 @@ function renderResults(allSorted, globalAvg, hData, filterMode, mulN, mulH) {
         });
 
         const itemListHtml = sortedDrops.map(u => {
-            const isOverflow  = (u.tier === 0) === document.getElementById("universal").checked && globalAvg > 0 && u.count > globalAvg * 2.5;
+            const scored = info.scoreDrops.find(d=>d.id===u.id);
+            const isOverflow = scored && globalAvg>0 && scored.count>globalAvg*2.5;
             const overflowTag = isOverflow ? `<span class="overflow-tag">⚠️ 과잉</span>` : '';
             const rowStyle    = isOverflow ? 'opacity:0.5;' : '';
             const qtyInfo     = u.m > 1 ? `<span class="qty-badge">${u.m}배 이벤트</span>` : '';
@@ -552,16 +616,16 @@ function renderResults(allSorted, globalAvg, hData, filterMode, mulN, mulH) {
             : '';
 
         const d = info._debug;
-        const apEff = (info.score / (info.ap / 10)).toFixed(2);
+        const apEff = info.score.toFixed(2);
         return `<div class="rec-card">
             <div class="rec-header ${info.isH ? 'is-hard' : 'is-norm'}">
                 <div class="rec-header-left">
                     <span class="rec-title">${loc}</span>
                     <span class="rec-ap-tag">${info.ap}AP</span>
-                    <span class="ap-eff-tag">효율 ${apEff}</span>
+                    <span class="ap-eff-tag">10AP당 ${apEff}</span>
                 </div>
                 <div class="rec-header-right">
-                    <span class="score-tag">점수 ${info.score.toFixed(2)}</span>
+                    <span class="score-tag">1회 점수 ${(info.score*info.ap/10).toFixed(2)}</span>
                     <span class="badge ${info.isH?'badge-h':'badge-n'}">${info.isH?'HARD':'NORMAL'}</span>
                 </div>
             </div>
@@ -572,7 +636,7 @@ function renderResults(allSorted, globalAvg, hData, filterMode, mulN, mulH) {
             </div>
             <div class="analysis-report">
                 💡 <b>분석:</b>
-                최솟값 <b>${info.minCount}개</b> · 구역평균 <b>${d.areaAvg}개</b> · 편차 <b>±${d.stdDev}</b> · 편차패널티 <b>${(d.spreadPenalty*100).toFixed(0)}%</b> · AP효율점수 <b>${Number(d.finalScore).toFixed(2)}</b>
+                ${combined?'환산 기준 · ':''}최솟값 <b>${+info.minCount.toFixed(2)}개</b> · 구역평균 <b>${d.areaAvg}개</b> · 편차 <b>±${d.stdDev}</b> · 편차패널티 <b>${(d.spreadPenalty*100).toFixed(0)}%</b> · AP효율점수 <b>${Number(d.finalScore).toFixed(2)}</b>
                 &nbsp;|&nbsp; 핵심: <b>${info.topItemInfo}</b>
             </div>
         </div>`;
