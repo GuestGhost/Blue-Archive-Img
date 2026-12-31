@@ -50,7 +50,7 @@ function finishLive(reason='스캔 종료'){
         }
     }
     if(!matches.length){
-        reportScan(reason+' · 인식한 장비가 없습니다. 16:9 장비 목록을 천천히 스크롤해 주세요.');
+        reportScan(reason+' · 인식한 장비가 없습니다. 전체 화면의 장비 목록을 천천히 스크롤해 주세요.');
         return;
     }
     displayMatches(matches,matches.length);
@@ -67,6 +67,35 @@ function similarFrame(a,b){
     }
     return changed<32 && diff<9000;
 }
+// 1920×1080 기준 목록을 오른쪽 정렬, 중앙 16:9, 가로 확장 순으로 검사한다.
+function listRegions(w,h){
+    if(!w||!h)return [];
+    const sx=w/1920, sy=h/1080;
+    const region=(x,scale)=>[x,225*sy,810*scale,810*sy];
+    if(Math.abs(w/h-16/9)<=.015)return [region(1036*sx,sx)];
+    if(w/h<16/9||w/h>2.5)return [];
+    return [region(w-884*sy,sy),region(w/2+76*sy,sy),region(1036*sx,sx)];
+}
+function scanRegions(source,canvas,regions,bank,state){
+    const ctx=canvas.getContext('2d',{willReadFrequently:true});
+    let best=null, bestScore=-1, selected=0;
+    const order=regions.map((_,i)=>i);
+    if(state?.preferred>0 && state.preferred<order.length)
+        order.unshift(...order.splice(state.preferred,1));
+    for(const i of order){
+        ctx.drawImage(source,...regions[i],0,0,810,810);
+        const rows=cardRows(ctx);
+        if(state && (rows.length<3||rows.some((y,j)=>j&&Math.abs(y-rows[j-1]-147.5)>4)))continue;
+        const page=recognizeCards(canvas,bank,rows,!!state);
+        // 서로 다른 영역에서 읽은 결과를 합치면 잘린 카드가 중복될 수 있다.
+        const score=page.items.reduce((n,item)=>n+(item.raw?3:1),0);
+        if(score>bestScore){best=page;bestScore=score;selected=i}
+        if(state && score>=9)break;
+    }
+    if(state)state.preferred=bestScore>0?selected:0;
+    else if(regions.length>1)ctx.drawImage(source,...regions[selected],0,0,810,810);
+    return best||{items:[],slots:0};
+}
 function sampleLive(state){
     if(live!==state||!state.bank)return;
     const track=state.track;
@@ -75,10 +104,13 @@ function sampleLive(state){
     }
     if(track.muted||feed.readyState<2){state.prev=null;return}
     const w=feed.videoWidth,h=feed.videoHeight;
-    if(!w||Math.abs(w/h-16/9)>.015){finishLive('16:9 전체 화면이 필요합니다');return}
-    const sx=w/1920,sy=h/1080;
+    if(!w||!h)return;
+    const regions=listRegions(w,h);
+    if(!regions.length){finishLive('16:9 또는 21:9 전체 화면을 선택하세요');return}
     const probe=state.probe;
-    probe.drawImage(feed,1036*sx,225*sy,810*sx,810*sy,0,0,135,135);
+    const left=Math.min(...regions.map(r=>r[0]));
+    const right=Math.max(...regions.map(r=>r[0]+r[2]));
+    probe.drawImage(feed,left,regions[0][1],right-left,regions[0][3],0,0,135,135);
     const now=performance.now(),pixels=probe.getImageData(0,0,135,135).data;
     // 정지 대기 없이 움직이는 프레임도 분석한다. 같은 영상 프레임의 중복 투표는 막는다.
     const frame=feed.getVideoPlaybackQuality?.().totalVideoFrames || feed.currentTime;
@@ -89,11 +121,7 @@ function sampleLive(state){
         state.repeat=true;
     }else state.repeat=false;
     state.last=pixels;
-    const ctx=state.canvas.getContext('2d',{willReadFrequently:true});
-    ctx.drawImage(feed,1036*sx,225*sy,810*sx,810*sy,0,0,810,810);
-    const rows=cardRows(ctx);
-    if(rows.length<3||rows.some((y,i)=>i&&Math.abs(y-rows[i-1]-147.5)>4))return;
-    const {items}=recognizeCards(state.canvas,state.bank,rows,true);
+    const {items}=scanRegions(feed,state.canvas,regions,state.bank,state);
     if(!items.length)return;
     state.pages++;
     const voted=new Set();
@@ -198,13 +226,11 @@ function readNumber(ctx,x,y){
     return '';
 }
 async function readGame(source,width,height,batch=false){
-    if(Math.abs(width/height-16/9)>.015){
-        endShare();sc('scanPanel').hidden=false;reportScan('현재는 16:9 전체 화면만 지원합니다.');return;
+    const regions=listRegions(width,height);
+    if(!regions.length){
+        endShare();sc('scanPanel').hidden=false;reportScan('16:9 또는 21:9 전체 화면을 사용하세요.');return;
     }
-    const sx=width/1920,sy=height/1080;
     still.width=810;still.height=810;
-    const ctx=still.getContext('2d',{willReadFrequently:true});
-    ctx.drawImage(source,1036*sx,225*sy,810*sx,810*sy,0,0,810,810);
     endShare();
     sc('scanPanel').hidden=still.hidden=false;
     const id=session;
@@ -215,7 +241,7 @@ async function readGame(source,width,height,batch=false){
         return;
     }
     if(id!==session)return;
-    const page=recognizeCards(still,bank,cardRows(ctx));
+    const page=scanRegions(source,still,regions,bank);
     if(batch)return page;
     displayMatches(page.items,page.slots);
 }
@@ -275,6 +301,7 @@ sc('gameFile').onchange=async e=>{
     }
     if(id!==session)return;
     sc('scanPanel').hidden=false;
+    if(!all.length && failed===files.length)return reportScan('이미지를 확인하세요. 16:9 또는 21:9 전체 화면이 필요합니다.');
     displayMatches(all,slots);
     if(failed)sc('scanStatus').prepend('열지 못한 화면 '+failed+'장 · ');
 };
